@@ -5,7 +5,7 @@ description: "Skin 3D environments (desert, bunker, city) with CC0 Poly Haven PB
 
 # photoreal-pbr-levels
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 A 3D game needs believable environments without hand-authored art: procedural geometry (terrain, rooms, streets, props from primitives) skinned with tiling CC0 PBR sets.

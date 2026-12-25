@@ -5,7 +5,7 @@ description: "Generate, convert, inspect and print-check 3D models (STL, OBJ+MTL
 
 # Export 3D models
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 You need geometry as files: printable STL/3MF, Blender-ready OBJ/GLB, or engine assets, from a recipe of primitives or from an existing mesh.

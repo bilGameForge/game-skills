@@ -5,7 +5,7 @@ description: "Make 3D terrain and material boundaries (water/sand, lava/rock, ro
 
 # realistic-terrain-and-interfaces
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 Copy `templates/bevy-fps-project/src/terrain.rs` (pure Rust, no game types; `into_bevy_mesh` and `water_normal_image` are the only engine bits, compiled out with feature `no_engine`). Tests live in `terrain_check/`: `CARGO_TARGET_DIR=/datanapps/cargo-target/<game> cargo test` there (20 tests). Part 2 of the module is generalised from two real Cheesemageddon levels (`src/levels/terrain.rs` desert, `terrain_lava.rs` volcano).
 

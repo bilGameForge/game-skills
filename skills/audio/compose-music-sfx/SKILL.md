@@ -5,7 +5,7 @@ description: "Compose chiptune music and sound effects with audio-kit: recipe ta
 
 # Music and SFX
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Steps
 1. SFX: a pure-data recipe table `{ name: (v, {arp}) => { v({src, dur, gain, f}) } }`; preview with `describeSfx` and render offline with `renderSfx`.

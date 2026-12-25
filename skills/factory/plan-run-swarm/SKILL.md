@@ -5,7 +5,7 @@ description: "Plan an agent swarm for a game or tool: contract first, disjoint f
 
 # Plan and run a swarm
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 Work splits into 4+ modules that can be built in parallel against a fixed contract.

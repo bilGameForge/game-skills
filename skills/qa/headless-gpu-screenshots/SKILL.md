@@ -5,7 +5,7 @@ description: "Take real GPU screenshots of a Bevy or Godot game in a private Xvf
 
 # headless-gpu-screenshots
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 You need to see what the game renders (agents verifying levels, docs images) without opening windows on the user's desktop.

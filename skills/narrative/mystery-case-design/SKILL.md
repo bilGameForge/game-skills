@@ -5,7 +5,7 @@ description: "Design and check a detective/mystery case graph (mystery/v1): clue
 
 # mystery-case-design
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 Design and check a detective/mystery case graph (mystery/v1): clues, facts, deductions, accusations, clue spots and NPC dialogs, with two independent routes to every gating fact and a seeded solver bot.

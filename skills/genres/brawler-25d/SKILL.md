@@ -5,7 +5,7 @@ description: "Build a side-scrolling 2.5D beat-em-up (lane/depth brawler) from t
 
 # Brawler 2.5D (genre brawler-2.5d)
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Steps
 1. Scaffold: `factory new <dir> "<Title>" --web --genre brawler-2.5d` (add `--solo` for one author). It copies the overlay (sim, bot, renderer, one level), the libs `brawler25d view25d vec-toon biped-rig`, and applies the `toon-2.5d-brawler` style. `cd <dir> && npm run verify` must pass before you change anything.

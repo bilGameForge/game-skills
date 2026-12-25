@@ -5,7 +5,7 @@ description: "Make a Rust/Bevy (wgpu) game run on NVIDIA, AMD and Windows 11 wit
 
 # nvidia-windows-portability
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 The dev box is Linux/AMD but the player has an NVIDIA laptop with Windows 11.

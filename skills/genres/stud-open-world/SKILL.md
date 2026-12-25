@@ -5,7 +5,7 @@ description: "Build a construction-toy open world on a stud grid, where bricks h
 
 # Stud open world
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 The pitch is construction-toy action plus building: parts have a stud footprint and a plate height. If the pitch is "one voxel id per cell", use `hires-voxel-open-world` instead.

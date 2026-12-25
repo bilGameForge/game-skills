@@ -5,7 +5,7 @@ description: "Set up the swarm tracker (plan.json, live dashboard on port 4782, 
 
 # Set up the tracker
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Steps
 1. `factory new --web` already copies it; for an older repo run `bin/factory sync <dir>`.

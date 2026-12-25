@@ -5,7 +5,7 @@ description: "Choose the cheapest adequate model tier (fast, standard, frontier)
 
 # Choose a model per agent
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Rules of thumb
 - fast: file search, grep/read exploration, lint/format, boilerplate, mechanical edits (1-2 files), red-green test cycles, docs assembly.

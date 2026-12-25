@@ -5,7 +5,7 @@ description: "Rig a model from an image: silhouette extraction, procedural model
 
 # img2model-rig
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 Rig a model from an image: silhouette extraction, procedural model build and verification against the source image.

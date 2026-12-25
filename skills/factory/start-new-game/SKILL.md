@@ -5,7 +5,7 @@ description: "Scaffold a new zero-dependency web game (or Godot game) with tooli
 
 # Start a new game
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 You have a game idea and no repo yet, or an empty repo that should get the factory tooling.

@@ -5,7 +5,7 @@ description: "Build a Minecraft-like high-resolution voxel open world (small vox
 
 # Hi-res voxel open world
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 The idea is Minecraft-like: small voxels (0.125 m), a seeded chunked world, and a mine / craft / build loop.

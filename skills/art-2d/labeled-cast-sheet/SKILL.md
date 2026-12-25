@@ -5,7 +5,7 @@ description: "Assemble a contact sheet of existing images with exact captions dr
 
 # Labeled cast sheet
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 You already have the images and the captions must be specific words. Sprite sheets and GLB pose sheets stay on `sprite-sheets-from-vectors-and-models`. Filename labels stay on `tools/contact_sheet.sh`.

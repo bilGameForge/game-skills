@@ -5,7 +5,7 @@ description: "QA a game with an autopilot bot, headless smoke tests, screenshots
 
 # QA with a bot
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Steps
 1. Build the bot from `autopilot-kit.js`: look-ahead over the real hazard update functions, robust-plan smoothing, a no-progress watchdog, a `skill` knob. The game-specific state mirror stays in the game.

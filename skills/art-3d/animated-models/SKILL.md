@@ -5,7 +5,7 @@ description: "Bring rigged, animated .glb models (Meshy, Blender, Mixamo) into a
 
 # Animated .glb models
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 You have rigged, animated models exported as binary glTF (`.glb`), for example from Meshy or Blender, and want them in a game.

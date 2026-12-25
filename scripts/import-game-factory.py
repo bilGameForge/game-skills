@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TIERS = {"haiku": "fast", "sonnet": "standard", "opus": "frontier"}
 FACTORY_REF = re.compile(r"bin/factory|factory |src/lib|src/kits|factory-core|tools/|templates/")
-NOTE = ("> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project "
+NOTE = ("> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project "
         "scaffolded from it. Paths and `factory` commands are relative to that.\n\n")
 
 

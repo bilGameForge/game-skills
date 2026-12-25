@@ -5,7 +5,7 @@ description: "Start a Godot 4.7 third-person investigation + action game (detect
 
 # make-mystery-action-3d
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 A request for a 3D detective, mystery or noir game: explore a district, examine clue spots, interview witnesses, link clues into deductions,

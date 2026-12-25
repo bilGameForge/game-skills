@@ -5,7 +5,7 @@ description: "Pick and apply a game style preset (pixel 8-bit, 16-bit, raycaster
 
 # Choose a style
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Steps
 1. `styles.recommend {idea, constraints: {platform, team, budget, device}}` ranks presets with reasons and trade-offs.

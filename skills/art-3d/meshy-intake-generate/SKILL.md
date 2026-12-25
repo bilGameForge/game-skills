@@ -5,7 +5,7 @@ description: "Bring Meshy models into a project: generate from text or image, po
 
 # meshy-intake-generate
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 Bring Meshy models into a project: generate from text or image, poll status, import, split, map rigs and verify the resulting .glb files.

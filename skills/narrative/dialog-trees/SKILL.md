@@ -5,7 +5,7 @@ description: "Write, check and localise branching dialog/v1 conversations (inter
 
 # dialog-trees
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 You are writing or reviewing NPC conversations in the `dialog/v1` format (docs/DIALOG.md): line nodes, choice nodes, `if` conditions on facts/clues/items/flags, `effects`, `reveals` that write clues to a casebook, `press` and `present`, camera (`shot`) and gesture (`anim`) hints, and barks.

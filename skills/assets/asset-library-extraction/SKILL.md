@@ -5,7 +5,7 @@ description: "Extract a game's reusable assets into its own CC0 asset-library re
 
 # asset-library-extraction
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 A game finished and its models/textures/audio should be reused by the next game (pattern: `pawfall-assets` for 2D, `cheesemageddon-assets` for 3D).

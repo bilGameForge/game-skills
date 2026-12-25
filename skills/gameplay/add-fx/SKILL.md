@@ -5,7 +5,7 @@ description: "Add juicy feedback with fx-kit: particles, screen shake, flash, sc
 
 # FX and juice
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Steps
 1. `createParticles({seed, max})`; `burst('splash'|'dust'|'sparkle'|'confetti'|'poof', x, y)` at event time; `update(dt)`; `draw(ctx)`.

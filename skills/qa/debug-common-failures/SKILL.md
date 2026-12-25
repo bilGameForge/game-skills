@@ -5,7 +5,7 @@ description: "Triage common game-factory and swarm failures: broken contract par
 
 # Debug common failures
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 | Symptom | Likely cause | Fix |
 |---|---|---|

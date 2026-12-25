@@ -1,9 +1,11 @@
 # Agent instructions for game-skills
 
+> **Bootstrap first.** Before using Game Factory tools in any game, read the [Game Factory Handbook](https://github.com/bilGameForge/game-factory-handbook#readme) and its [agent instructions](https://github.com/bilGameForge/game-factory-handbook/blob/main/AGENTS.md). Use its catalog to select tools, then follow the local setup instructions.
+
 ## Everything stays coordinated (humans and AI agents alike)
 
 Read the section of the same name in [README.md](README.md); it is binding. When this repo's purpose, layout or
-install command changes, update its page in the [Game Factory Handbook](https://github.com/bsommers/game-factory-handbook)
+install command changes, update its page in the [Game Factory Handbook](https://github.com/bilGameForge/game-factory-handbook)
 (`handbook/02-repos/game-skills.md`) and `catalog/repos.json` in the same session.
 
 ## Working rules

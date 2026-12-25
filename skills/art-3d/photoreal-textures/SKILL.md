@@ -5,7 +5,7 @@ description: "Fetch CC0 PBR texture sets (Poly Haven, ambientCG) with licence ma
 
 # photoreal-textures
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 A 3D level needs believable, weathered PBR surfaces (brick, setts, planks, slate, plaster, iron, rope, canvas) with recorded CC0 licences. This skill extends `photoreal-pbr-levels`, which covers lighting, look presets and loading textures in the engine. Details: `docs/TEXTURES.md`.

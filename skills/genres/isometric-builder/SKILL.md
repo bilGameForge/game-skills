@@ -5,7 +5,7 @@ description: "Plan or scaffold turn-based isometric settlement games and maintai
 
 # Isometric builder
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 Use for a diamond map where players budget resources to extend their reach with shelters.

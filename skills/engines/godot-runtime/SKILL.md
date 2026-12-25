@@ -5,7 +5,7 @@ description: "Run, test, screenshot and export a Godot 4 project headlessly; det
 
 # godot-runtime
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 Run, test, screenshot and export a Godot 4 project headlessly; detect the engine, import-check assets, run GUT/parity tests and build export templates.

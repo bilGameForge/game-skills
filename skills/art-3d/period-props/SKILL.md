@@ -5,7 +5,7 @@ description: "Dress a period setting with props from a props/v1 catalogue: write
 
 # period-props
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 A game needs many believable props (street furniture, interiors, clutter, clue items) and you want one list that drives generation, budgets and review.

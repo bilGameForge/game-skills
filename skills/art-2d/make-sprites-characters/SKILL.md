@@ -5,7 +5,7 @@ description: "Make pixel-art sprites, tiles and animated characters with art-kit
 
 # Sprites and characters
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Steps
 1. First look for existing art: `registry.search {query, type: "sprite", tag: "style:<id>"}`; install with `library.install`.

@@ -5,7 +5,7 @@ description: "Render a deterministic medieval music bed and a sword-clash hit wi
 
 # Medieval bed and sword clash
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 A construction-toy medieval game needs a music loop and a sword hit, and nobody has approved a paid music API.

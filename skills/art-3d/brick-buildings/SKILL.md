@@ -5,7 +5,7 @@ description: "Build period brick streets from a modular kit and a facade grammar
 
 # brick-buildings
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 Any game that needs believable streets of masonry buildings without hand-modelling each one.

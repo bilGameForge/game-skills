@@ -5,7 +5,7 @@ description: "Add platformer physics, hazards, seeded level generation, fairness
 
 # Physics, hazards and world generation
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 A side-scroller or platformer needs jumps, pits, one-way/moving platforms, ropes, patrolling or rolling enemies and generated levels that are always beatable.

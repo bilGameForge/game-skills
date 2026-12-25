@@ -5,7 +5,7 @@ description: "Pack, publish and fetch large asset blobs (models, textures, audio
 
 # asset-library-blobs
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 Pack, publish and fetch large asset blobs (models, textures, audio) for the shared asset library with integrity hashes, keeping the git index small.

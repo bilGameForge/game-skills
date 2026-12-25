@@ -1,8 +1,10 @@
 # game-skills
 
+> **Bootstrap first.** Before using Game Factory tools in any game, read the [Game Factory Handbook](https://github.com/bilGameForge/game-factory-handbook#readme) and its [agent instructions](https://github.com/bilGameForge/game-factory-handbook/blob/main/AGENTS.md). Use its catalog to select tools, then follow the local setup instructions.
+
 Skills for running a game factory and building games, for Claude Code, Codex, Antigravity and Cursor / Grok Build.
 
-> **Part of the Game Factory ecosystem**: see the [Game Factory Handbook](https://github.com/bsommers/game-factory-handbook) for how this repo fits with the others.
+> **Part of the Game Factory ecosystem**: see the [Game Factory Handbook](https://github.com/bilGameForge/game-factory-handbook) for how this repo fits with the others.
 
 ## Everything stays coordinated
 
@@ -10,7 +12,7 @@ This applies to people and AI agents alike. The tools, these skills and the hand
 
 - A change to a command, flag, format, paid behaviour or workflow is finished only when the skills that describe it are updated, in the same working session.
 - Look in the [catalog](docs/CATALOG.md) before writing a new skill. New game skills go here.
-- Skills with a `factory.json` are still edited in [game-factory](https://github.com/bsommers/game-factory), then imported here with `scripts/import-game-factory.py`.
+- Skills with a `factory.json` are still edited in [game-factory](https://github.com/bilGameForge/game-factory), then imported here with `scripts/import-game-factory.py`.
 - If you cannot make the other change yourself, record "game-skills update needed" or "Handbook update needed" in your pull request or checkpoint.
 
 - [Catalog by type](docs/CATALOG.md)
@@ -37,4 +39,4 @@ python3 -m unittest discover -s tests
 
 ## License
 
-[Apache License 2.0](LICENSE). Imported skills come from [game-factory](https://github.com/bsommers/game-factory).
+[Apache License 2.0](LICENSE). Imported skills come from [game-factory](https://github.com/bilGameForge/game-factory).

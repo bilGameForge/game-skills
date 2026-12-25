@@ -5,7 +5,7 @@ description: "Turn a picture or a text description into a construction-toy minif
 
 # Minifig character
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 The character should look like the Arthurian reference photos: a construction-toy minifigure, not a voxel person and not a realistic knight. Use this before any image or mesh call.

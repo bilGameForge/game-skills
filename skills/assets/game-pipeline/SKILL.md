@@ -5,7 +5,7 @@ description: "Turn reference images and a YAML manifest into game assets (meshes
 
 # game-pipeline
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 You have reference art (concept images, cut-outs) and need a repeatable, multi-stage build of game assets, where

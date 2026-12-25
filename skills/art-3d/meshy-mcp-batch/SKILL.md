@@ -5,7 +5,7 @@ description: "Run a planned props batch through the Meshy MCP tools with a credi
 
 # meshy-mcp-batch
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## When to use
 A `props.plan` batch file exists and its credit total has been approved; you now spend credits through the Meshy MCP server and bring the models back.

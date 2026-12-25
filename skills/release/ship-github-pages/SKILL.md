@@ -5,7 +5,7 @@ description: "Build the web game and ship it with its docs site to GitHub Pages 
 
 # Ship to GitHub Pages
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Steps
 1. `npm test` green; `guide.check` reports no errors.

@@ -5,7 +5,7 @@ description: "Turn reference plates or a character brief into animated pixel-art
 
 # Sprite creator
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Steps
 1. Reuse first: `registry.search {query:"<character> sprite", type:"sprite"}`. If the game has no character-kit: `kits.add {project:".", kits:["character"]}` (pulls art-kit, ships `humanoid.js` and `src/kits/examples/humanoid-cast.mjs`).

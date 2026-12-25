@@ -5,7 +5,7 @@ description: "Render vector (Canvas2D) CHARS modules or GLB models to sprite she
 
 # Sprite sheets from vectors and models
 
-> Needs a [game-factory](https://github.com/bsommers/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
+> Needs a [game-factory](https://github.com/bilGameForge/game-factory) checkout, or a project scaffolded from it. Paths and `factory` commands are relative to that.
 
 ## Steps
 1. Vector characters: a module exporting `CHARS = [{id, name, height, width, draw(ctx, a)}]` (`a = {pose, phase, t, face, flash, variant, hp01}`; draw facing right, feet at 0,0, up is -y). Run `node tools/vector-sheet.mjs --module src/art/chars/heroes.js --out out/sheets [--poses idle,walk,...] [--poses-module src/art/biped.js] [--frames 8] [--fps 12] [--scale 2] [--ids ned,pete]`.
