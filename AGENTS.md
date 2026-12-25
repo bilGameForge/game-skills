@@ -13,5 +13,5 @@ install command changes, update its page in the [Game Factory Handbook](https://
 - One skill per `skills/<type>/<name>/SKILL.md`. Types are listed in `scripts/categories.json`.
 - Frontmatter is `name` and `description`. Use tiers (`fast`, `standard`, `frontier`), not model names.
 - Skills with a `factory.json` come from game-factory: edit them there, then re-import (see `docs/PLAN.md`).
-- After any change run `scripts/gen-docs.py`, `scripts/validate.py` and `python3 -m unittest discover -s tests`.
+- After any change run `python3 scripts/gen-docs.py`, `python3 scripts/validate.py` and `python3 -m unittest discover -s tests`.
 - Never commit home-directory paths, host names or secrets.
