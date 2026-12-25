@@ -25,8 +25,8 @@
   "source": {
     "repo": "game-factory",
     "path": "skills/factory-console.md",
-    "revision": "834e1bb",
+    "revision": "b9967cc",
     "uncommitted": false,
-    "sha256": "09ecd469d144e633b48fa1b63cf5e7ecbf6b13a2162591b42b7097acf6d31881"
+    "sha256": "03c8a1e416accca2a10fee3e569ff402ab909f8d3e515419220c11b014a5ec40"
   }
 }

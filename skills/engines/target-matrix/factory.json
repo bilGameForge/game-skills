@@ -24,8 +24,8 @@
   "source": {
     "repo": "game-factory",
     "path": "skills/target-matrix.md",
-    "revision": "834e1bb",
+    "revision": "b9967cc",
     "uncommitted": false,
-    "sha256": "7d403b1a205f9942b152ff78cd42542c32030a84b89a8b4a8a0d8c54f4f40d03"
+    "sha256": "dfd40a93906c39efffa11e8c93b739cf0ac743b3419304415120c694524233f6"
   }
 }
