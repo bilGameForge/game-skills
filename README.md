@@ -40,3 +40,13 @@ python3 -m unittest discover -s tests
 ## License
 
 [Apache License 2.0](LICENSE). Imported skills come from [game-factory](https://github.com/bilGameForge/game-factory).
+
+## Factory Console skills
+
+Start with the [handbook console guide](https://github.com/bilGameForge/game-factory-handbook/blob/main/handbook/10-factory-console.md). Use [plan-game-design](skills/design/plan-game-design/SKILL.md) to define the playable sequence, [factory-console](skills/production/factory-console/SKILL.md) to inspect stations, and [target-matrix](skills/engines/target-matrix/SKILL.md) to review constraints and emulator previews.
+
+```sh
+python3 scripts/install.py --project ../my-game --harness codex --category design production engines --dry-run
+```
+
+Remove the dry-run flag to install the selected categories. To refresh just these three skills after factory changes, run `python3 scripts/import-game-factory.py --only plan-game-design factory-console target-matrix`, then regenerate the catalog.

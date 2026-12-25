@@ -40,6 +40,16 @@ class RepoTest(unittest.TestCase):
                 self.assertEqual(run("install.py", *args, "--uninstall").returncode, 0)
                 self.assertFalse(target.exists() or target.is_symlink())
 
+    def test_console_skills_install_for_codex(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = run("install.py", "--project", d, "--harness", "codex",
+                    "--category", "production", "design", "engines")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            for skill in ("plan-game-design", "factory-console", "target-matrix"):
+                text = Path(d, ".agents/skills", skill, "SKILL.md").read_text()
+                self.assertIn("name: " + skill, text)
+                self.assertIn("bin/gf", text)
+
     def test_unknown_category_fails(self):
         with tempfile.TemporaryDirectory() as d:
             r = run("install.py", "--project", d, "--harness", "codex", "--category", "nope")

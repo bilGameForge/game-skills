@@ -1,10 +1,10 @@
 {
   "factory": {"title": "Factory orchestration", "skills": ["game-router", "start-new-game", "plan-run-swarm", "choose-model-per-agent", "setup-tracker"]},
-  "design": {"title": "Game design", "skills": []},
+  "design": {"title": "Game design", "skills": ["plan-game-design"]},
   "narrative": {"title": "Narrative", "skills": ["dialog-trees", "mystery-case-design"]},
   "genres": {"title": "Genre builds", "skills": ["brawler-25d", "make-versus-fighter", "make-mystery-action-3d", "hires-voxel-open-world", "stud-open-world", "isometric-builder"]},
   "gameplay": {"title": "Gameplay systems", "skills": ["gameplay-3d-core", "add-physics-hazards-worldgen", "add-fx", "limb-vfx-level-3d"]},
-  "engines": {"title": "Engines and platforms", "skills": ["godot-runtime", "rust-bevy-fps", "nvidia-windows-portability"]},
+  "engines": {"title": "Engines and platforms", "skills": ["target-matrix", "godot-runtime", "rust-bevy-fps", "nvidia-windows-portability"]},
   "art-2d": {"title": "2D art", "skills": ["choose-style", "make-sprites-characters", "sprite-creator", "sprite-sheets-from-vectors-and-models", "labeled-cast-sheet", "minifig-character"]},
   "art-3d": {"title": "3D art", "skills": ["animated-models", "export-3d-models", "img2model-rig", "meshy-intake-generate", "meshy-mcp-batch", "period-props", "brick-buildings", "photoreal-pbr-levels", "photoreal-textures", "realistic-terrain-and-interfaces"]},
   "audio": {"title": "Audio", "skills": ["compose-music-sfx", "medieval-bed-and-clash"]},
@@ -13,5 +13,5 @@
   "qa": {"title": "Testing and debugging", "skills": ["qa-with-bot", "verify-web-build", "debug-common-failures", "headless-gpu-screenshots"]},
   "performance": {"title": "Performance", "skills": []},
   "release": {"title": "Release and docs", "skills": ["ship-github-pages", "write-docs-site"]},
-  "production": {"title": "Production tracking and learnings", "skills": []}
+  "production": {"title": "Production tracking and learnings", "skills": ["factory-console"]}
 }

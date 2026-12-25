@@ -15,3 +15,5 @@ install command changes, update its page in the [Game Factory Handbook](https://
 - Skills with a `factory.json` come from game-factory: edit them there, then re-import (see `docs/PLAN.md`).
 - After any change run `python3 scripts/gen-docs.py`, `python3 scripts/validate.py` and `python3 -m unittest discover -s tests`.
 - Never commit home-directory paths, host names or secrets.
+
+For the console workflow use plan-game-design, factory-console and target-matrix. Keep private inventory and machine-specific launch settings outside skills. Use the importer’s --only option for a scoped factory refresh.

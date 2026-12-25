@@ -1,0 +1,32 @@
+{
+  "triggers": [
+    "factory console",
+    "factory coordinator",
+    "scan game repos",
+    "pipeline dashboard",
+    "FLX jobs",
+    "monitor builds"
+  ],
+  "needs": [
+    "Node 22+",
+    "Git"
+  ],
+  "outputs": [
+    "private workspace inventory",
+    "blocker report"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [
+    "design.validate",
+    "swarm.status"
+  ],
+  "kits": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/factory-console.md",
+    "revision": "834e1bb",
+    "uncommitted": false,
+    "sha256": "09ecd469d144e633b48fa1b63cf5e7ecbf6b13a2162591b42b7097acf6d31881"
+  }
+}

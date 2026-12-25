@@ -52,10 +52,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--source", type=Path, default=ROOT.parent / "game-factory")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--only", nargs="+", help="refresh only these named skills")
     args = ap.parse_args()
     cats = json.loads((ROOT / "scripts/categories.json").read_text())
     where = {s: c for c, v in cats.items() for s in v["skills"]}
     sources = sorted(p for p in (args.source / "skills").glob("*.md") if p.name != "README.md")
+    if args.only:
+        missing = sorted(set(args.only) - {p.stem for p in sources})
+        if missing:
+            ap.error("unknown factory skills: " + ", ".join(missing))
+        sources = [p for p in sources if p.stem in args.only]
     if not sources:
         sys.exit(f"no skills found under {args.source}/skills")
     unmapped = [p.stem for p in sources if p.stem not in where]
