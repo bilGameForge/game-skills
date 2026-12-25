@@ -1,0 +1,42 @@
+{
+  "triggers": [
+    "photoreal textures",
+    "pbr textures",
+    "pbr from photo",
+    "wet cobbles",
+    "grime",
+    "weathering",
+    "soot",
+    "rising damp",
+    "texture variants",
+    "texture audit",
+    "ambientcg",
+    "victorian textures",
+    "seamless texture from photo"
+  ],
+  "needs": [
+    "Node 22+",
+    "network for fetch",
+    "ImageMagick for variant and from-image"
+  ],
+  "outputs": [
+    "assets/textures/<set>/*",
+    "assets/textures/MANIFEST.json",
+    "variants/VARIANTS.json"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "textures.fetch",
+    "textures.variant",
+    "textures.audit",
+    "textures.from-image"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/photoreal-textures.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "43502671e805d6b3ca5f43c1a0a96adf691e23a53c94f9164ee0a1f443c41484"
+  }
+}

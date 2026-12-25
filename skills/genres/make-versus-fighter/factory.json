@@ -1,0 +1,50 @@
+{
+  "triggers": [
+    "fighting game",
+    "versus fighter",
+    "vs fighter",
+    "1v1 fighter",
+    "2.5d fighter",
+    "street fighter like",
+    "special moves",
+    "frame data",
+    "combo",
+    "arcade fighter",
+    "fighter roster",
+    "versus mode"
+  ],
+  "needs": [
+    "Node 22+",
+    "rigged GLB characters (or the model builders)",
+    "vendored three.js (shipped by --genre fighter-2.5d)"
+  ],
+  "outputs": [
+    "game repo with src/lib/fighter2d.js + fighter-cpu.js",
+    "roster defs",
+    "docs/FRAME-DATA.md",
+    "balance report",
+    "pose gallery shots"
+  ],
+  "model": "sonnet",
+  "cost": "high",
+  "capabilities": [
+    "fighter.validate",
+    "fighter.simulate",
+    "project.new",
+    "kits.add",
+    "styles.apply",
+    "anim.inspect",
+    "anim.merge"
+  ],
+  "kits": [
+    "audio-kit",
+    "fx-kit"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/make-versus-fighter.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "769ee98f78eb6043fd585652652c9f8dabaf1f8cbf69348361899066e8a0f072"
+  }
+}

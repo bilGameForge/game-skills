@@ -1,0 +1,32 @@
+{
+  "triggers": [
+    "screenshot",
+    "headless screenshot",
+    "xvfb",
+    "gpu screenshot",
+    "deviceloss",
+    "device lost",
+    "blank frame",
+    "shot.sh",
+    "bevy screenshot",
+    "visual qa"
+  ],
+  "needs": [
+    "Xvfb",
+    "Vulkan driver",
+    "built game binary"
+  ],
+  "outputs": [
+    "out/*.png"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/headless-gpu-screenshots.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "e0d9de18cf2cb47757cf6571ee38ad7e39fc36b0b1dcbeb9e9a1cee11b4730db"
+  }
+}

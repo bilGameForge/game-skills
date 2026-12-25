@@ -1,0 +1,37 @@
+{
+  "triggers": [
+    "asset library",
+    "extract assets",
+    "publish assets",
+    "cheesemageddon-assets",
+    "pawfall-assets",
+    "glb library",
+    "texture library",
+    "hdri library",
+    "library schema",
+    "size cap"
+  ],
+  "needs": [
+    "Node 22+",
+    "templates/asset-library"
+  ],
+  "outputs": [
+    "<game>-assets repo",
+    "library.json",
+    "INDEX.json",
+    "assets/*"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [
+    "library.verify",
+    "library.install"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/asset-library-extraction.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "e6ea7aa503f59f6f3b92c51d3d1fcad8512e183569b420f03d4cae4a0b08b25b"
+  }
+}

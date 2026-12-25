@@ -1,0 +1,40 @@
+{
+  "triggers": [
+    "godot",
+    "godot 4",
+    "gdscript",
+    "headless godot",
+    "godot export",
+    "export preset",
+    "godot screenshot",
+    "godot test",
+    "godot project",
+    "3d action game godot"
+  ],
+  "needs": [
+    "Node 22+"
+  ],
+  "outputs": [
+    "export/*",
+    "out/shots/*.png"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "godot.detect",
+    "godot.import-check",
+    "godot.test",
+    "godot.shot",
+    "godot.export",
+    "godot.export-templates",
+    "parity.run",
+    "nav.bake"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/godot-runtime.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "c09a9a9414cb86c515b8dd6620f7304c9540d42b9eb7809cb23d48a58472a73a"
+  }
+}

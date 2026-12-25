@@ -1,0 +1,45 @@
+{
+  "triggers": [
+    "brawler",
+    "beat em up",
+    "beat-em-up",
+    "side scroller",
+    "sidescroller",
+    "side-scrolling",
+    "2.5d",
+    "double dragon",
+    "streets of rage",
+    "final fight",
+    "lane combat",
+    "wave fight",
+    "brawler-2.5d"
+  ],
+  "needs": [
+    "src/lib/brawler25d.js",
+    "src/lib/view25d.js",
+    "tools/botplay.mjs"
+  ],
+  "outputs": [
+    "a playable brawler game",
+    "docs/GENRE.md"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "project.new",
+    "styles.apply"
+  ],
+  "kits": [
+    "art",
+    "character",
+    "audio",
+    "fx"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/brawler-25d.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "61fd8b6330e558ad274a93f721d79c7b70047b8e7d2f7b756eb04b1578652719"
+  }
+}

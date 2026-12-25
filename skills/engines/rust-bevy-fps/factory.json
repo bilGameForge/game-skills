@@ -1,0 +1,34 @@
+{
+  "triggers": [
+    "rust fps",
+    "bevy",
+    "bevy fps",
+    "bevy 0.20",
+    "rust 3d game",
+    "first person shooter rust",
+    "solari",
+    "ray tracing game",
+    "rust swarm",
+    "bevy plugin"
+  ],
+  "needs": [
+    "rustc 1.95+",
+    "cargo",
+    "templates/bevy-fps-project"
+  ],
+  "outputs": [
+    "Cargo project",
+    "src/core.rs contract",
+    "docs/swarm/SWARM.md"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/rust-bevy-fps.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "0a17e08463f3896e8a8d86b76c3b23b48049058c0efed7a632784c6eb05b05ce"
+  }
+}

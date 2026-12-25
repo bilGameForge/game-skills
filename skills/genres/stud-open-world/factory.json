@@ -1,0 +1,25 @@
+{
+  "triggers": [
+    "stud grid",
+    "stud-open-world",
+    "construction-toy",
+    "lego-style",
+    "minifigure",
+    "brick footprint",
+    "plate height"
+  ],
+  "needs": [],
+  "outputs": [
+    "src/lib/stud-grid.js"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/stud-open-world.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "f4fb4aa817e172cde5b0aee28d670e2e3e388f217633ddec301fd08629dd5292"
+  }
+}

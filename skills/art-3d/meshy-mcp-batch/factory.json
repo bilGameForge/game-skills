@@ -1,0 +1,35 @@
+{
+  "triggers": [
+    "batch generate props",
+    "meshy batch",
+    "generate assets with meshy",
+    "meshy mcp batch",
+    "run props batch",
+    "meshy credits",
+    "ingest meshy downloads"
+  ],
+  "needs": [
+    "Meshy MCP server connected (meshy-mcp-setup)",
+    "Node 22+"
+  ],
+  "outputs": [
+    "assets/_incoming/meshy/meshy_output/",
+    "assets/props/models/*.glb",
+    "assets/props/catalog.json"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "props.plan",
+    "props.ingest",
+    "props.validate",
+    "meshy.verify"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/meshy-mcp-batch.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "b01c2aac97a428a12a27180147dcaaeccc0683d7b3515a03958705eb17391844"
+  }
+}

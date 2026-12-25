@@ -1,0 +1,32 @@
+{
+  "triggers": [
+    "photoreal",
+    "pbr",
+    "pbr textures",
+    "poly haven",
+    "hdri sky",
+    "fetch textures",
+    "look preset",
+    "photoreal 3d",
+    "cc0 textures"
+  ],
+  "needs": [
+    "Node 22+",
+    "network for fetch"
+  ],
+  "outputs": [
+    "assets/textures/**",
+    "assets/textures/MANIFEST.json",
+    "level modules"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/photoreal-pbr-levels.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "7ac0afe73f6d7b3d98b7b21eae08fffe11b2836fb2156c6341629a06ca6ab48a"
+  }
+}

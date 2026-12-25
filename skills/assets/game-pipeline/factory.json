@@ -1,0 +1,46 @@
+{
+  "triggers": [
+    "asset pipeline",
+    "build pipeline",
+    "manifest",
+    "pipeline manifest",
+    "image to 3d pipeline",
+    "tripo",
+    "tripo3d",
+    "river spline",
+    "water ribbon",
+    "scatter",
+    "procedural content",
+    "inventory",
+    "what exists",
+    "rebuild assets",
+    "asset build",
+    "canyon",
+    "terrain from image",
+    "cost preview"
+  ],
+  "needs": [
+    "game-pipeline (sibling checkout or GAME_PIPELINE_CMD)",
+    "uv; blender/ffmpeg for offline mode; MESHY_API_KEY or TRIPO_API_KEY for real 3D"
+  ],
+  "outputs": [
+    "build/cas blobs",
+    "exported files with .pipeline.json provenance",
+    "build/ledger.jsonl"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [
+    "pipeline.nodes",
+    "pipeline.validate",
+    "pipeline.plan",
+    "pipeline.run"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/game-pipeline.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "947284443235c7707e0b30560235f53b96b1d2f681f48eae7edcd92aae930d6a"
+  }
+}

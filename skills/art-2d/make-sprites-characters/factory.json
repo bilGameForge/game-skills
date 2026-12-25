@@ -1,0 +1,49 @@
+{
+  "triggers": [
+    "sprite",
+    "sprites",
+    "character",
+    "pixel art",
+    "art",
+    "tile",
+    "tileset",
+    "animation",
+    "animator",
+    "palette",
+    "sheet",
+    "spritesheet",
+    "pixbuf",
+    "ascii art",
+    "draw",
+    "colby",
+    "rig",
+    "outline",
+    "art style"
+  ],
+  "needs": [
+    "src/kits/art-kit",
+    "src/kits/character-kit"
+  ],
+  "outputs": [
+    "sprite sheet png",
+    "manifest",
+    "character spec"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "registry.search",
+    "library.install"
+  ],
+  "kits": [
+    "art-kit",
+    "character-kit"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/make-sprites-characters.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "63e1c08df1b55907517d54d9923d33e0c02e243d55ef2cc83b1a570a020fd60e"
+  }
+}

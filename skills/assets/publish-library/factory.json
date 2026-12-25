@@ -1,0 +1,46 @@
+{
+  "triggers": [
+    "publish library",
+    "create library",
+    "new library",
+    "share assets",
+    "export assets",
+    "library.new",
+    "library.add",
+    "publish",
+    "asset pack",
+    "push library",
+    "github repo"
+  ],
+  "needs": [
+    "gh CLI logged in",
+    "game project with a built sheet"
+  ],
+  "outputs": [
+    "library repo with library.json",
+    "assets/",
+    "INDEX.json",
+    "INDEX.md"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [
+    "library.new",
+    "library.add",
+    "library.validate",
+    "library.index",
+    "library.publish",
+    "registry.add",
+    "library.attribution",
+    "library.ip-review",
+    "library.license-audit",
+    "library.license-set"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/publish-library.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "6acb6db9ffbfae3176435670221266ecec01b39c70655b3df601e2c34974832e"
+  }
+}

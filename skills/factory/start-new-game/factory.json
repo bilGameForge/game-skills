@@ -1,0 +1,56 @@
+{
+  "triggers": [
+    "new game",
+    "start a game",
+    "scaffold",
+    "bootstrap",
+    "create project",
+    "init project",
+    "begin",
+    "new project",
+    "factory new"
+  ],
+  "needs": [
+    "Node 22+",
+    "git"
+  ],
+  "outputs": [
+    "game repo with src/kits",
+    "src/lib",
+    "tools",
+    "docs/swarm/SWARM.md"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [
+    "styles.recommend",
+    "styles.apply",
+    "styles.show",
+    "project.new",
+    "project.sync",
+    "kits.list",
+    "kits.show",
+    "kits.add",
+    "languages.list",
+    "languages.show",
+    "guide.route",
+    "guide.skills",
+    "guide.show",
+    "guide.install",
+    "docs.learnings"
+  ],
+  "kits": [
+    "art-kit",
+    "character-kit",
+    "audio-kit",
+    "fx-kit",
+    "docs-kit"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/start-new-game.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "d1913f9219a355023f299fbe9b40c6526bfef05dae5eb5f8e72adc2b89aa856c"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "triggers": [
+    "asset blobs",
+    "library blobs",
+    "pack blobs",
+    "publish blobs",
+    "fetch blobs",
+    "large assets",
+    "blob store",
+    "asset library storage"
+  ],
+  "needs": [
+    "Node 22+"
+  ],
+  "outputs": [
+    "library blobs",
+    "blobs manifest"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [
+    "library.blobs-pack",
+    "library.blobs-publish",
+    "library.blobs-fetch",
+    "library.verify",
+    "library.install"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/asset-library-blobs.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "716a0a632f31e631c256224bcaeb0a0bd82f6c7a7642d051d538aa05d9c8c801"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "triggers": [
+    "isometric builder",
+    "isometric-builder",
+    "isometric strategy",
+    "settlement game",
+    "territory builder",
+    "settlement ontology"
+  ],
+  "needs": [
+    "Node 22+"
+  ],
+  "outputs": [
+    "src/scenario.js",
+    "ontology.json"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "project.new",
+    "ontology.actions",
+    "ontology.validate",
+    "styles.recommend"
+  ],
+  "kits": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/isometric-builder.md",
+    "revision": "809d0db",
+    "uncommitted": true,
+    "sha256": "791b76467178d5427e706dcbebc4f8282464a4ee1d0ad7d6942995ef53c0877b"
+  }
+}

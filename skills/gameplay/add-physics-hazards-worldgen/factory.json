@@ -1,0 +1,49 @@
+{
+  "triggers": [
+    "physics",
+    "platformer",
+    "gravity",
+    "jump",
+    "hazards",
+    "hazard",
+    "enemies",
+    "world gen",
+    "level generation",
+    "procedural",
+    "fairness",
+    "level",
+    "pit",
+    "vine",
+    "rope",
+    "ladder",
+    "collision",
+    "rollers",
+    "croc"
+  ],
+  "needs": [
+    "src/lib",
+    "src/core/defs.js TUNING"
+  ],
+  "outputs": [
+    "player/physics module",
+    "hazard registry",
+    "generated levels",
+    "validator tests"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [],
+  "kits": [
+    "platformer-physics",
+    "hazard-kit",
+    "world-gen",
+    "autopilot-kit"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/add-physics-hazards-worldgen.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "ffe585f1eb78e804bdc6cf5953911fa3ef822d3c9abb9f796eaaed5e91700a56"
+  }
+}

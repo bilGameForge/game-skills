@@ -1,0 +1,51 @@
+{
+  "triggers": [
+    "3d print",
+    "3d printing",
+    "print",
+    "stl",
+    "obj",
+    "3mf",
+    "glb",
+    "gltf",
+    "ply",
+    "blender",
+    "mesh",
+    "model",
+    "export model",
+    "convert model",
+    "manifold",
+    "watertight",
+    "slicer",
+    "figurine",
+    "miniature",
+    "diorama",
+    "mesh export"
+  ],
+  "needs": [
+    "Node 22+",
+    "optional Blender for import checks"
+  ],
+  "outputs": [
+    "model files (.stl .obj .mtl .3mf .glb .gltf .ply)",
+    "print-readiness report"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [
+    "models.formats",
+    "models.generate",
+    "models.convert",
+    "models.inspect",
+    "models.verify",
+    "models.print-prep",
+    "models.blender-check"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/export-3d-models.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "534e373883d4cc4d1a1d7914c581de19eced248d9c5bc3da9ed099b9714fafc6"
+  }
+}

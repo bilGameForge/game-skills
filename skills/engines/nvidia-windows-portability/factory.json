@@ -1,0 +1,32 @@
+{
+  "triggers": [
+    "nvidia",
+    "windows 11",
+    "windows build",
+    "dx12",
+    "vulkan",
+    "portability",
+    "hybrid laptop",
+    "rtx",
+    "amd gpu",
+    "platforms",
+    "cross platform gpu"
+  ],
+  "needs": [
+    "rustup stable 1.95+",
+    "MSVC build tools on Windows"
+  ],
+  "outputs": [
+    "docs/PLATFORMS.md"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/nvidia-windows-portability.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "c09705c300db51d411d85f76609380e206dc4dfabb1fc8171efcfc541bac06a9"
+  }
+}

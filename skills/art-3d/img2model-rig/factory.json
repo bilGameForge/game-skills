@@ -1,0 +1,31 @@
+{
+  "triggers": [
+    "rig model from image",
+    "img2model",
+    "image to model",
+    "silhouette",
+    "image to 3d model",
+    "procedural model",
+    "rig from picture"
+  ],
+  "needs": [
+    "Node 22+"
+  ],
+  "outputs": [
+    "assets/models/*.glb"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "img2model.silhouette",
+    "img2model.build",
+    "img2model.verify"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/img2model-rig.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "3e25ca63e1be4862c814a34d1c284b37f5d35efb319756f509329cb3827f06a0"
+  }
+}

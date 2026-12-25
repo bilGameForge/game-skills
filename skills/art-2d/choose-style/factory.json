@@ -1,0 +1,44 @@
+{
+  "triggers": [
+    "style",
+    "preset",
+    "theme",
+    "3d",
+    "2d",
+    "pixel",
+    "retro",
+    "raycaster",
+    "isometric",
+    "ascii",
+    "low poly",
+    "vector",
+    "cartoon",
+    "palette",
+    "look",
+    "camera",
+    "art direction",
+    "fps",
+    "top down"
+  ],
+  "needs": [],
+  "outputs": [
+    "config/style.json",
+    "config/theme.json"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [
+    "styles.list",
+    "styles.show",
+    "styles.recommend",
+    "styles.apply",
+    "styles.validate"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/choose-style.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "94d8e46172b3dbd9500df6b22cd1d2bff7f806928a5a866f407b33f1bbefa47d"
+  }
+}

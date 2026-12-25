@@ -1,0 +1,35 @@
+{
+  "triggers": [
+    "mystery case",
+    "case graph",
+    "detective case",
+    "investigation",
+    "clues",
+    "deduction",
+    "deduction board",
+    "accusation",
+    "casebook",
+    "soft-lock",
+    "whodunit",
+    "clue spot"
+  ],
+  "needs": [
+    "Node 22+"
+  ],
+  "outputs": [
+    "data/cases/*.json"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [
+    "mystery.validate",
+    "mystery.simulate"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/mystery-case-design.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "50fbab20ec49ce7f854cc222bccad40ff219512457a0440aa376462c0ce9591c"
+  }
+}

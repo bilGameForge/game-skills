@@ -1,0 +1,36 @@
+{
+  "triggers": [
+    "tracker",
+    "dashboard",
+    "progress",
+    "track.mjs",
+    "plan.json",
+    "swarm tracker",
+    "monitor",
+    "status board",
+    "live dashboard",
+    "media panel"
+  ],
+  "needs": [
+    "docs/swarm/SWARM.md",
+    "tools/swarm-tracker"
+  ],
+  "outputs": [
+    ".tracker/plan.json",
+    "running dashboard"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [
+    "guide.check",
+    "project.swarmify",
+    "project.solo"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/setup-tracker.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "ac56d6225f1bb9f14fa3b6698ba0749bae695db037dc09991448916dbc4460a0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "triggers": [
+    "minifig",
+    "minifigure",
+    "lego-style character",
+    "character from text",
+    "c-shaped hands",
+    "construction-toy character"
+  ],
+  "needs": [
+    "tools/minifig.mjs"
+  ],
+  "outputs": [
+    "spec.json",
+    "prompt.txt"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/minifig-character.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "18ee46d31e2e0228c4662892c5a352b5507a37597b4c45d51a275c93f251d32d"
+  }
+}

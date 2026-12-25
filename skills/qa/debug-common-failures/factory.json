@@ -1,0 +1,44 @@
+{
+  "triggers": [
+    "debug",
+    "bug",
+    "broken",
+    "fails",
+    "failing",
+    "error",
+    "crash",
+    "blank",
+    "stale",
+    "flaky",
+    "not working",
+    "fix",
+    "why",
+    "stuck",
+    "usage limit",
+    "drift",
+    "timeout",
+    "wrong"
+  ],
+  "needs": [
+    "LEARNINGS-PAWFALL.md",
+    "LEARNINGS-CATXZZON.md"
+  ],
+  "outputs": [
+    "root cause",
+    "fix",
+    "regression test"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "guide.check",
+    "guide.explain"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/debug-common-failures.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "6ffe1567eacbdeb41139c8abf4d9b9185e7d016573464f9b92c76dc854db5d23"
+  }
+}

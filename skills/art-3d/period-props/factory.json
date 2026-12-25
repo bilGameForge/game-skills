@@ -1,0 +1,39 @@
+{
+  "triggers": [
+    "props",
+    "period props",
+    "victorian props",
+    "set dressing",
+    "clutter",
+    "prop catalogue",
+    "prop catalog",
+    "hero prop",
+    "prop budget",
+    "contact sheet"
+  ],
+  "needs": [
+    "Node 22+",
+    "assets/props/catalog.json"
+  ],
+  "outputs": [
+    "assets/props/catalog.json",
+    "assets/props/batch-*.json",
+    "assets/props/models/*.glb",
+    "assets/props/sheet/index.html"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "props.validate",
+    "props.plan",
+    "props.ingest",
+    "props.sheet"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/period-props.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "d2a71b80ddff02b0ba72bebed55f4065635a616f8a7e09728b82c8d78ff4f171"
+  }
+}

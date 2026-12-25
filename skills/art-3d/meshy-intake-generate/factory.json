@@ -1,0 +1,41 @@
+{
+  "triggers": [
+    "meshy",
+    "import meshy model",
+    "meshy generate",
+    "text to 3d",
+    "image to 3d",
+    "meshy rig",
+    "rig map",
+    "meshy status",
+    "meshy glb"
+  ],
+  "needs": [
+    "Node 22+"
+  ],
+  "outputs": [
+    "assets/models/*.glb"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "meshy.generate",
+    "meshy.status",
+    "meshy.fetch",
+    "meshy.mcp-doctor",
+    "meshy.mcp-intake",
+    "meshy.import",
+    "meshy.split",
+    "meshy.rig-map",
+    "meshy.verify",
+    "anim.inspect",
+    "anim.merge"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/meshy-intake-generate.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "a04b68037b0eb88f19532b041ebefc627e1d79ec64e60220196c7ce6efb3d1d0"
+  }
+}

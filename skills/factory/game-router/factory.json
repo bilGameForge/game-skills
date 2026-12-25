@@ -1,0 +1,68 @@
+{
+  "triggers": [
+    "make a game",
+    "build a game",
+    "new game like",
+    "game like",
+    "remake",
+    "fighting game",
+    "game with characters",
+    "use the glb",
+    "sibling games",
+    "asset library",
+    "github page",
+    "publish game",
+    "full documentation",
+    "game router",
+    "route game"
+  ],
+  "needs": [
+    "Node 22+",
+    "git",
+    "gh (for publishing)"
+  ],
+  "outputs": [
+    "game repo with ARCHITECTURE.md contract",
+    "dedicated asset library repo",
+    "factory tools/genre prototype",
+    "docs + GitHub Pages site",
+    "public repo",
+    "skill-update suggestions"
+  ],
+  "model": "sonnet",
+  "cost": "high",
+  "capabilities": [
+    "guide.route",
+    "guide.plan",
+    "guide.check",
+    "guide.skills",
+    "guide.show",
+    "styles.recommend",
+    "styles.apply",
+    "project.new",
+    "project.sync",
+    "kits.add",
+    "anim.inspect",
+    "anim.merge",
+    "library.index",
+    "docs.learnings",
+    "fighter.validate",
+    "fighter.simulate",
+    "remote.run",
+    "remote.doctor"
+  ],
+  "kits": [
+    "art-kit",
+    "character-kit",
+    "audio-kit",
+    "fx-kit",
+    "docs-kit"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/game-router.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "e3b023dead6a7a570dc32404349517b512755700956c644ad210ba427ef725eb"
+  }
+}

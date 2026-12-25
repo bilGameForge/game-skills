@@ -1,0 +1,36 @@
+{
+  "triggers": [
+    "terrain",
+    "heightfield",
+    "shoreline",
+    "lava edge",
+    "river",
+    "road",
+    "interface",
+    "blending",
+    "flat shapes",
+    "contact shadow",
+    "splat",
+    "fbm",
+    "water normal",
+    "edge distance"
+  ],
+  "needs": [
+    "Rust + Bevy 0.20 game from templates/bevy-fps-project"
+  ],
+  "outputs": [
+    "src/terrain.rs",
+    "level terrain meshes",
+    "screenshots"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/realistic-terrain-and-interfaces.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "cc579ffd33dc4953783e8b114211c8d20746953ae23e017f55f0fc96331f207c"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "triggers": [
+    "mystery game",
+    "detective game",
+    "victorian mystery",
+    "noir game",
+    "investigation game",
+    "foggy city",
+    "gaslight",
+    "sherlock like",
+    "clue",
+    "deduction",
+    "casebook",
+    "dialog tree",
+    "mystery action 3d"
+  ],
+  "needs": [
+    "Node 22+",
+    "Godot 4.7 for headless tests and shots (see docs/GODOT.md)"
+  ],
+  "outputs": [
+    "game repo with the Godot project in game/ (godot-action3d + game/scenes/district_demo.tscn",
+    "game/scripts/investigation/casebook.gd",
+    "game/scripts/look/look_apply.gd",
+    "game/data/{cases",
+    "dialog",
+    "look}/*.json)",
+    "tools/run_tests.sh",
+    "config/style.json"
+  ],
+  "model": "sonnet",
+  "cost": "high",
+  "capabilities": [
+    "project.new",
+    "styles.apply",
+    "styles.show",
+    "godot.test",
+    "godot.shot",
+    "godot.import-check"
+  ],
+  "kits": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/make-mystery-action-3d.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "c42eba61c894b35eb3f38573d89e49f46f569f3cf3896d05f7ba21060147aee8"
+  }
+}

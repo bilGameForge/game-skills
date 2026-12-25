@@ -1,0 +1,39 @@
+{
+  "triggers": [
+    "docs",
+    "documentation",
+    "readme",
+    "how to play",
+    "how it was made",
+    "site",
+    "pages site",
+    "website",
+    "write docs",
+    "screenshots",
+    "report",
+    "documenting"
+  ],
+  "needs": [
+    "docs/swarm/reports/*.md",
+    "out/shots"
+  ],
+  "outputs": [
+    "README.md",
+    "docs/HOW-TO-PLAY.md",
+    "docs/HOW-IT-WAS-MADE.md",
+    "docs/index.html"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [],
+  "kits": [
+    "docs-kit"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/write-docs-site.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "3d022b7f89f1149412bf8aedbec31042e39d553d601233c7df7490d31fa029a9"
+  }
+}

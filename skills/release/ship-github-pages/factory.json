@@ -1,0 +1,41 @@
+{
+  "triggers": [
+    "ship",
+    "deploy",
+    "release",
+    "github pages",
+    "pages",
+    "publish game",
+    "play online",
+    "dist",
+    "package",
+    "build web",
+    "hosting",
+    "itch",
+    "launch"
+  ],
+  "needs": [
+    "gh CLI",
+    "passing tests",
+    "docs/index.html"
+  ],
+  "outputs": [
+    "dist/",
+    "docs/play/",
+    "Pages URL"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [
+    "guide.check",
+    "package.shells",
+    "package.standalone"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/ship-github-pages.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "23f9f3fc14d045246a6cc559182c8efd4e5f3d02f04d912125c79ef7ff698046"
+  }
+}

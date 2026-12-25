@@ -1,0 +1,42 @@
+{
+  "triggers": [
+    "fx",
+    "effects",
+    "particles",
+    "juice",
+    "shake",
+    "screen shake",
+    "flash",
+    "popup",
+    "parallax",
+    "sky",
+    "day night",
+    "silhouette",
+    "polish",
+    "feedback",
+    "juicy",
+    "explosion",
+    "splash",
+    "confetti"
+  ],
+  "needs": [
+    "src/kits/fx-kit"
+  ],
+  "outputs": [
+    "render hooks",
+    "fx tests"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [],
+  "kits": [
+    "fx-kit"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/add-fx.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "045218ff38519e6e2039afc5edd50f840e6bc53b5042a613a5bb6ae4ce9488a6"
+  }
+}

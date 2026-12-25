@@ -1,0 +1,42 @@
+{
+  "triggers": [
+    "music",
+    "sfx",
+    "sound",
+    "audio",
+    "song",
+    "soundtrack",
+    "jingle",
+    "wav",
+    "chiptune",
+    "synth",
+    "sound effect",
+    "tracker song",
+    "drums",
+    "loop",
+    "webaudio"
+  ],
+  "needs": [
+    "src/kits/audio-kit"
+  ],
+  "outputs": [
+    "sfx recipe table",
+    "songs",
+    "out/*.wav"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "registry.search"
+  ],
+  "kits": [
+    "audio-kit"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/compose-music-sfx.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "39b00eef342b4b57f995d616c0e166beef162fbca169c8251734dacdabe3a6ce"
+  }
+}

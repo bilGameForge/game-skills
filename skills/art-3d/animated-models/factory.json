@@ -1,0 +1,43 @@
+{
+  "triggers": [
+    "animated model",
+    "animation",
+    "animated glb",
+    "rigged",
+    "skeleton",
+    "skinning",
+    "meshy",
+    "mixamo",
+    "walk cycle",
+    "idle animation",
+    "glb animation",
+    "bone",
+    "armature",
+    "clips",
+    "character 3d",
+    "3d character"
+  ],
+  "needs": [
+    "Node 22+"
+  ],
+  "outputs": [
+    "assets/models/*.glb",
+    "assets/models/manifest.json",
+    "assets/models/models.js"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [
+    "anim.inspect",
+    "anim.import",
+    "anim.merge",
+    "anim.sample"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/animated-models.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "c0c20fb07c01583e40ec5fe2793baf014222993331c1242cce7f0e7ccdb5cb7b"
+  }
+}

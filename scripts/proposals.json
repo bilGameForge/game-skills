@@ -1,0 +1,254 @@
+[
+ {
+  "category": "factory",
+  "name": "game-intake-brief",
+  "priority": "P1",
+  "what": "Turn a one-line game idea into a brief with genre, scope, art, platform and a definition of done",
+  "source": "game-router inputs; swe-skills writing-intent-briefs"
+ },
+ {
+  "category": "production",
+  "name": "find-factory-tools",
+  "priority": "P1",
+  "what": "Locate and check the right factory repo or tool before building a new one",
+  "source": "game-factory-handbook bootstrap and catalog"
+ },
+ {
+  "category": "production",
+  "name": "track-factory-events",
+  "priority": "P1",
+  "what": "Emit and validate flx/1 events so work shows on the factory graph",
+  "source": "game-factory-lines"
+ },
+ {
+  "category": "production",
+  "name": "record-game-learnings",
+  "priority": "P1",
+  "what": "Log pitfalls and decisions after a build and promote repeats into skills",
+  "source": "game-factory-foreman register; docs/LEARNINGS-*.md"
+ },
+ {
+  "category": "assets",
+  "name": "paid-generation-safety",
+  "priority": "P1",
+  "what": "Credit caps, cost preview, job ledger, never resubmit unconfirmed jobs, archive all output",
+  "source": "tripo3d AGENTS.md; audio-build AGENTS.md; game-pipeline"
+ },
+ {
+  "category": "assets",
+  "name": "asset-provenance-and-ip",
+  "priority": "P1",
+  "what": "Check licence, attribution and third-party marks before an asset ships",
+  "source": "LEARNINGS-CLUBPHARMACY; chrono-chonks NOTICE; library manifests"
+ },
+ {
+  "category": "audio",
+  "name": "generate-game-audio",
+  "priority": "P1",
+  "what": "Sound effects, music and speech with sidecars and usage ledger",
+  "source": "audio-build-subsys"
+ },
+ {
+  "category": "audio",
+  "name": "godot-adaptive-music",
+  "priority": "P1",
+  "what": "Looping, stem-checked music wired into Godot 4",
+  "source": "ai-audio-pipeline"
+ },
+ {
+  "category": "art-3d",
+  "name": "blender-live-session",
+  "priority": "P1",
+  "what": "Drive a visible Blender 5 session and review snapshots before export",
+  "source": "blender-swarm-kit blender_ipc"
+ },
+ {
+  "category": "art-3d",
+  "name": "mesh-and-print-qa",
+  "priority": "P1",
+  "what": "Watertight, manifold and symmetry checks with safe repair",
+  "source": "blender-swarm-kit mesh_qa"
+ },
+ {
+  "category": "art-3d",
+  "name": "character-asset-workflow",
+  "priority": "P1",
+  "what": "Reference image to rigged, animated GLB with budgets and review gates",
+  "source": "game-factory-workflows; game-pipeline"
+ },
+ {
+  "category": "art-3d",
+  "name": "tripo-batch",
+  "priority": "P3",
+  "what": "Batch Tripo generation (blocked until the subsystem can generate)",
+  "source": "tripo3d-build-subsys spec"
+ },
+ {
+  "category": "engines",
+  "name": "web-canvas-runtime",
+  "priority": "P1",
+  "what": "Zero-dependency web game loop, fixed timestep, bundling traps and offline build",
+  "source": "game-factory web template; LEARNINGS-CATXZZON"
+ },
+ {
+  "category": "qa",
+  "name": "tune-balance-with-bots",
+  "priority": "P1",
+  "what": "Seeded simulation sweeps and fairness gates for difficulty tuning",
+  "source": "LEARNINGS-CATXZZON and -CLUBPHARMACY"
+ },
+ {
+  "category": "qa",
+  "name": "deterministic-sim-and-replay",
+  "priority": "P1",
+  "what": "Seeded RNG, fixed step, replay files and cross-language parity",
+  "source": "game-factory spec/rng.md and vectors"
+ },
+ {
+  "category": "qa",
+  "name": "visual-qa-contact-sheets",
+  "priority": "P2",
+  "what": "Render, look at and compare frames before claiming art is done",
+  "source": "c64 demo AGENTS.md; LEARNINGS-CATXZZON"
+ },
+ {
+  "category": "genres",
+  "name": "c64-demo-maker",
+  "priority": "P2",
+  "what": "Make a C64-style demo from one JSON file",
+  "source": "c64/xmas-demo2 AGENTS.md"
+ },
+ {
+  "category": "genres",
+  "name": "cozy-3d-puzzle-platformer",
+  "priority": "P2",
+  "what": "Storybook 3D puzzle platformer in the browser",
+  "source": "chrono-chonks docs/DESIGN.md and TESTING.md"
+ },
+ {
+  "category": "genres",
+  "name": "side-scroller-platformer",
+  "priority": "P2",
+  "what": "Scaffold and tune a 2D side-scrolling platformer",
+  "source": "platformer libs"
+ },
+ {
+  "category": "design",
+  "name": "write-game-design-doc",
+  "priority": "P2",
+  "what": "Short design document with core loop, pillars and cut list",
+  "source": "new"
+ },
+ {
+  "category": "design",
+  "name": "prototype-core-loop",
+  "priority": "P2",
+  "what": "Greybox the loop and test whether it is fun before making art",
+  "source": "new"
+ },
+ {
+  "category": "design",
+  "name": "level-design-and-pacing",
+  "priority": "P2",
+  "what": "Teach, test, twist; beat charts and difficulty curve",
+  "source": "new; world-gen spec"
+ },
+ {
+  "category": "design",
+  "name": "game-economy-balance",
+  "priority": "P2",
+  "what": "Sources, sinks and progression checked by simulation",
+  "source": "new"
+ },
+ {
+  "category": "gameplay",
+  "name": "save-load-and-progression",
+  "priority": "P2",
+  "what": "Versioned saves with migrations",
+  "source": "new"
+ },
+ {
+  "category": "gameplay",
+  "name": "enemy-ai-and-pathfinding",
+  "priority": "P2",
+  "what": "State machines, behaviour trees, navigation",
+  "source": "new; gameplay-3d-core"
+ },
+ {
+  "category": "gameplay",
+  "name": "game-camera-2d",
+  "priority": "P3",
+  "what": "Follow, deadzone, lock and pixel-snapped camera",
+  "source": "new; brawler-25d"
+ },
+ {
+  "category": "ux",
+  "name": "hud-and-menus",
+  "priority": "P2",
+  "what": "Title, pause, settings and HUD that work at any resolution",
+  "source": "LEARNINGS-CLUBPHARMACY UI notes"
+ },
+ {
+  "category": "ux",
+  "name": "input-and-controls",
+  "priority": "P2",
+  "what": "Keyboard, gamepad, touch and rebinding",
+  "source": "new"
+ },
+ {
+  "category": "ux",
+  "name": "game-accessibility",
+  "priority": "P2",
+  "what": "Captions, remapping, colour-blind safety, difficulty assists",
+  "source": "new"
+ },
+ {
+  "category": "ux",
+  "name": "onboarding-and-tutorial",
+  "priority": "P3",
+  "what": "Teach controls through play",
+  "source": "new"
+ },
+ {
+  "category": "narrative",
+  "name": "localize-game-text",
+  "priority": "P3",
+  "what": "String tables, font coverage, export for translation and voice",
+  "source": "dialog-trees CSV/PO export"
+ },
+ {
+  "category": "performance",
+  "name": "frame-budget-profiling",
+  "priority": "P2",
+  "what": "Set a budget, profile, fix the largest cost, guard it in CI",
+  "source": "LEARNINGS-CHEESEMAGEDDON performance notes"
+ },
+ {
+  "category": "performance",
+  "name": "asset-budgets",
+  "priority": "P2",
+  "what": "Triangle, texture, audio and download size limits per platform",
+  "source": "photoreal-textures audit"
+ },
+ {
+  "category": "release",
+  "name": "package-desktop-builds",
+  "priority": "P2",
+  "what": "Standalone macOS, Windows and Linux builds with smoke tests",
+  "source": "game-factory BUILD-*.md and smoke scripts"
+ },
+ {
+  "category": "release",
+  "name": "capture-trailer-footage",
+  "priority": "P3",
+  "what": "Deterministic gameplay video, screenshots and store art",
+  "source": "LEARNINGS-CLUBPHARMACY demo video"
+ },
+ {
+  "category": "release",
+  "name": "publish-to-game-store",
+  "priority": "P3",
+  "what": "itch.io or Steam page, upload and checklist",
+  "source": "new"
+ }
+]

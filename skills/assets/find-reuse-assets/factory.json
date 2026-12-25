@@ -1,0 +1,47 @@
+{
+  "triggers": [
+    "asset",
+    "assets",
+    "library",
+    "libraries",
+    "registry",
+    "reuse",
+    "find sprite",
+    "search assets",
+    "install asset",
+    "catalogue",
+    "existing art",
+    "download",
+    "import assets",
+    "lock",
+    "verify"
+  ],
+  "needs": [
+    "registry.json (registry.add)",
+    "network for remote libs only"
+  ],
+  "outputs": [
+    "assets/library/*",
+    "assets.lock.json"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [
+    "registry.add",
+    "registry.refresh",
+    "registry.search",
+    "registry.show",
+    "library.install",
+    "library.verify",
+    "library.index",
+    "registry.list",
+    "registry.remove"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/find-reuse-assets.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "61c99789a1ba286f67180d13f0f48d4154aaaa9c7c930e17f6ad8530b7c7e604"
+  }
+}

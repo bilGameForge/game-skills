@@ -1,0 +1,44 @@
+{
+  "triggers": [
+    "dialog",
+    "dialogue",
+    "dialog tree",
+    "conversation",
+    "interview",
+    "branching dialog",
+    "npc dialog",
+    "barks",
+    "press",
+    "present evidence",
+    "voice script",
+    "localisation",
+    "localization",
+    "translation",
+    "po file",
+    "dialog/v1"
+  ],
+  "needs": [
+    "Node 22+"
+  ],
+  "outputs": [
+    "data/dialog/*.dialog.json",
+    "loc/*.csv",
+    "loc/*.po"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [
+    "dialog.validate",
+    "dialog.simulate",
+    "dialog.graph",
+    "dialog.export",
+    "dialog.import"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/dialog-trees.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "0ce3474a5a6aa2b72f398fd162a8868504a36133131b18ae5915db6dd179552a"
+  }
+}

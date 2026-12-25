@@ -1,0 +1,43 @@
+{
+  "triggers": [
+    "swarm",
+    "parallel agents",
+    "orchestrate",
+    "manifest",
+    "plan agents",
+    "agents",
+    "waves",
+    "wave",
+    "orchestrator",
+    "split work",
+    "delegate",
+    "subagents"
+  ],
+  "needs": [
+    "ARCHITECTURE.md",
+    "docs/swarm/SWARM.md",
+    "tracker"
+  ],
+  "outputs": [
+    "docs/swarm/prompts/<id>.md",
+    ".tracker/plan.json",
+    "docs/swarm/reports/<id>.md"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "guide.plan",
+    "guide.check",
+    "swarm.plan",
+    "swarm.next",
+    "swarm.status",
+    "swarm.track"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/plan-run-swarm.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "4eec15665e37a1f8b3b2e2207959f5a1006a6c0e2f8c2b7acb474734b4c4bf5d"
+  }
+}

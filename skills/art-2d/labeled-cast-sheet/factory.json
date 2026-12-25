@@ -1,0 +1,26 @@
+{
+  "triggers": [
+    "labeled sheet",
+    "cast sheet",
+    "concept plate sheet",
+    "labeled-sheet",
+    "exact captions"
+  ],
+  "needs": [
+    "tools/labeled-sheet.mjs",
+    "ImageMagick"
+  ],
+  "outputs": [
+    "contact-sheet.png"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/labeled-cast-sheet.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "722274057096746a55b4a4c5c526ff8a66049b9168f266c8b5b16dfecfd984cb"
+  }
+}

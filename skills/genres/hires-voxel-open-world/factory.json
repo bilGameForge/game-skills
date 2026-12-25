@@ -1,0 +1,31 @@
+{
+  "triggers": [
+    "voxel",
+    "minecraft",
+    "mine",
+    "craft",
+    "build",
+    "sandbox",
+    "open world",
+    "blocks",
+    "0.125"
+  ],
+  "needs": [],
+  "outputs": [
+    "src/lib/voxel-craft.js",
+    "config/style.json"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "styles.recommend",
+    "styles.apply"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/hires-voxel-open-world.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "e8ecc4344bbb7086993b93a06605fd1ad84bb4818422e4df63c15d37f2589ac3"
+  }
+}

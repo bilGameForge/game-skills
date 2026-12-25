@@ -1,0 +1,33 @@
+{
+  "triggers": [
+    "model",
+    "model tier",
+    "haiku",
+    "sonnet",
+    "opus",
+    "cost",
+    "budget",
+    "tokens",
+    "cheap",
+    "expensive",
+    "which model",
+    "usage limit",
+    "token budget"
+  ],
+  "needs": [],
+  "outputs": [
+    "model column in SWARM.md"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [
+    "guide.plan"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/choose-model-per-agent.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "151bceb833baefe53ba89412044cafa7a657180e316a992fd8e55cac9b6ed723"
+  }
+}

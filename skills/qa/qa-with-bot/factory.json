@@ -1,0 +1,42 @@
+{
+  "triggers": [
+    "qa",
+    "bot",
+    "autopilot",
+    "test",
+    "tests",
+    "testing",
+    "smoke",
+    "headless",
+    "regression",
+    "mutation",
+    "verify",
+    "screenshot",
+    "playtest",
+    "coverage",
+    "flaky"
+  ],
+  "needs": [
+    "src/lib/autopilot-kit.js",
+    "tools/shot.mjs"
+  ],
+  "outputs": [
+    "test/*.test.mjs",
+    "out/shots/*.png"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "guide.check"
+  ],
+  "kits": [
+    "autopilot-kit"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/qa-with-bot.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "3180e1d58bde8604848c10fb10247920bc2cd6b4bd5da460b6d1ea77c477206b"
+  }
+}

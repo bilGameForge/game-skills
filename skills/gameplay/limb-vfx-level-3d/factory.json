@@ -1,0 +1,40 @@
+{
+  "triggers": [
+    "limb damage",
+    "dismemberment",
+    "vfx",
+    "3d vfx",
+    "particle effects 3d",
+    "level layout",
+    "level bake",
+    "arena level",
+    "3d level",
+    "hit effects"
+  ],
+  "needs": [
+    "Node 22+"
+  ],
+  "outputs": [
+    "src/limb/*.json",
+    "src/vfx/*.json",
+    "src/levels/*.json"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "limb3d.validate",
+    "limb3d.simulate",
+    "vfx3d.validate",
+    "vfx3d.sample",
+    "level3d.validate",
+    "level3d.bake",
+    "nav.bake"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/limb-vfx-level-3d.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "286b4c76bca842622491ee35d32d631915722301ad6760dd62dd48f17bc30ff6"
+  }
+}

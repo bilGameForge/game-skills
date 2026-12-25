@@ -1,0 +1,40 @@
+{
+  "triggers": [
+    "verify",
+    "playtest",
+    "balance",
+    "botplay",
+    "validate level",
+    "level check",
+    "sprite sheet",
+    "smoke",
+    "check imports"
+  ],
+  "needs": [
+    "a --web scaffold",
+    "Node 22+"
+  ],
+  "outputs": [
+    "out/botplay.json",
+    "out/sheet.png"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [
+    "web.verify",
+    "web.botplay",
+    "web.validate-level",
+    "web.sheet",
+    "web.serve",
+    "project.run",
+    "remote.run",
+    "remote.doctor"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/verify-web-build.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "c48fb896507a86b2f0f4d20f77e313959a2ff51c25ca0f4b66abc702ef4d45f3"
+  }
+}

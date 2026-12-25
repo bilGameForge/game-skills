@@ -1,0 +1,49 @@
+{
+  "triggers": [
+    "3d action game",
+    "boss fight",
+    "boss balance",
+    "third person camera",
+    "locomotion",
+    "combat system",
+    "enemy ai",
+    "animation graph",
+    "dodge roll",
+    "souls-like",
+    "action rpg",
+    "3d gameplay"
+  ],
+  "needs": [
+    "Node 22+"
+  ],
+  "outputs": [
+    "src/gameplay/*.json",
+    "reports"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "camera3d.validate",
+    "camera3d.simulate",
+    "animgraph.validate",
+    "animgraph.simulate",
+    "locomotion3d.validate",
+    "locomotion3d.simulate",
+    "locomotion3d.report",
+    "combat3d.validate",
+    "combat3d.simulate",
+    "ai3d.validate",
+    "ai3d.simulate",
+    "boss3d.validate",
+    "boss3d.simulate",
+    "boss3d.fairness",
+    "boss3d.balance"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/gameplay-3d-core.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "703ffb2bd51d1d0caee9d6e5b255ecb8dfd1970237b7d7c62392b8743e34720e"
+  }
+}

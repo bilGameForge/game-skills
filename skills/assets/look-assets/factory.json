@@ -1,0 +1,38 @@
+{
+  "triggers": [
+    "look asset",
+    "outfit",
+    "armor style",
+    "clothing style",
+    "uniform pack",
+    "art style pack",
+    "wardrobe",
+    "costume kit",
+    "shogun armor",
+    "cyber shinobi uniform"
+  ],
+  "needs": [
+    "Node 22+",
+    "asset library with type look in schema"
+  ],
+  "outputs": [
+    "assets/look.*/asset.json",
+    "look.json",
+    "preview.png"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [
+    "library.add",
+    "library.validate",
+    "library.index",
+    "registry.search"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/look-assets.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "5ddeb413c546d49ed489e88e7a2076b5b3fb6c1d7628fba8b17630e898c1f975"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "triggers": [
+    "medieval music",
+    "sword clash",
+    "sword clashing",
+    "medieval bed",
+    "dorian loop"
+  ],
+  "needs": [
+    "templates/web-project/src/kits/audio-kit"
+  ],
+  "outputs": [
+    "medieval-bed.wav",
+    "sword-clash.wav"
+  ],
+  "model": "haiku",
+  "cost": "low",
+  "capabilities": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/medieval-bed-and-clash.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "969c61b99038f8aa2158a96b92da3a6c749bd7b1cce64d02b0273a2018778df4"
+  }
+}

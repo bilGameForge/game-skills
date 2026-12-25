@@ -1,0 +1,40 @@
+{
+  "triggers": [
+    "brick buildings",
+    "victorian street",
+    "terraced houses",
+    "building kit",
+    "facades",
+    "warehouse",
+    "georgian terrace",
+    "shopfront",
+    "workhouse",
+    "modular buildings",
+    "multimesh district"
+  ],
+  "needs": [
+    "Blender 4.x+ (or engine node)",
+    "Node 22+",
+    "Godot 4.x"
+  ],
+  "outputs": [
+    "assets/buildings/kit/*.glb",
+    "assets/buildings/kit.json",
+    "assets/buildings/baked/*.buildings.json"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "buildings.kit-gen",
+    "buildings.facade",
+    "buildings.validate",
+    "buildings.bake"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/brick-buildings.md",
+    "revision": "809d0db",
+    "uncommitted": false,
+    "sha256": "41c529937551a970aeafb9aca4955d986348af3e1d0550dfa6d591b787f7c844"
+  }
+}

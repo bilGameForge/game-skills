@@ -1,0 +1,22 @@
+{
+  "name": "game-skills",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "bsommers"
+  },
+  "description": "Game factory and game development skills.",
+  "skills": [
+    "./skills/factory",
+    "./skills/narrative",
+    "./skills/genres",
+    "./skills/gameplay",
+    "./skills/engines",
+    "./skills/art-2d",
+    "./skills/art-3d",
+    "./skills/audio",
+    "./skills/assets",
+    "./skills/qa",
+    "./skills/release"
+  ]
+}
