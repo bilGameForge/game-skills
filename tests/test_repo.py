@@ -27,6 +27,19 @@ class RepoTest(unittest.TestCase):
                 self.assertEqual([p.name for p in mine.parent.iterdir()], ["add-fx"])
                 self.assertEqual((mine / "SKILL.md").read_text(), "mine")
 
+    def test_codex_project_install(self):
+        for extra in ([], ["--copy"]):
+            with self.subTest(extra=extra), tempfile.TemporaryDirectory() as d:
+                args = ["--project", d, "--harness", "codex", "--category", "gameplay", *extra]
+                target = Path(d, ".agents/skills/add-fx")
+                for flag in (["--dry-run"], [], []):
+                    result = run("install.py", *args, *flag)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertEqual((target / "SKILL.md").is_file(), not flag)
+                self.assertEqual(target.is_symlink(), not extra)
+                self.assertEqual(run("install.py", *args, "--uninstall").returncode, 0)
+                self.assertFalse(target.exists() or target.is_symlink())
+
     def test_unknown_category_fails(self):
         with tempfile.TemporaryDirectory() as d:
             r = run("install.py", "--project", d, "--harness", "codex", "--category", "nope")
