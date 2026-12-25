@@ -8,6 +8,7 @@
   "description": "Game factory and game development skills.",
   "skills": [
     "./skills/factory",
+    "./skills/design",
     "./skills/narrative",
     "./skills/genres",
     "./skills/gameplay",
@@ -17,6 +18,7 @@
     "./skills/audio",
     "./skills/assets",
     "./skills/qa",
-    "./skills/release"
+    "./skills/release",
+    "./skills/production"
   ]
 }

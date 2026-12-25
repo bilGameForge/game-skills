@@ -1,0 +1,34 @@
+{
+  "triggers": [
+    "storyline",
+    "narrative board",
+    "plan game design",
+    "character arc",
+    "level planning",
+    "gameplay loop",
+    "design board"
+  ],
+  "needs": [
+    "Node 22+",
+    "game brief"
+  ],
+  "outputs": [
+    "design/project.json",
+    "missing asset checklist"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [
+    "design.validate",
+    "ontology.actions",
+    "styles.recommend"
+  ],
+  "kits": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/plan-game-design.md",
+    "revision": "834e1bb",
+    "uncommitted": false,
+    "sha256": "1de722ca3bffab43723943789d4dbb7622e272afdeaf86d16164dcb80292280a"
+  }
+}

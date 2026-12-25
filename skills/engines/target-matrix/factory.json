@@ -1,0 +1,31 @@
+{
+  "triggers": [
+    "target matrix",
+    "emulator profile",
+    "retro console",
+    "ROM budget",
+    "iPad build",
+    "platform targets"
+  ],
+  "needs": [
+    "Node 22+",
+    "design/project.json"
+  ],
+  "outputs": [
+    "target profiles",
+    "budget report"
+  ],
+  "model": "sonnet",
+  "cost": "low",
+  "capabilities": [
+    "design.validate"
+  ],
+  "kits": [],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/target-matrix.md",
+    "revision": "834e1bb",
+    "uncommitted": false,
+    "sha256": "7d403b1a205f9942b152ff78cd42542c32030a84b89a8b4a8a0d8c54f4f40d03"
+  }
+}
