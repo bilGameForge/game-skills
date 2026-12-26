@@ -26,8 +26,8 @@
   "source": {
     "repo": "game-factory",
     "path": "skills/isometric-builder.md",
-    "revision": "809d0db",
-    "uncommitted": true,
-    "sha256": "791b76467178d5427e706dcbebc4f8282464a4ee1d0ad7d6942995ef53c0877b"
+    "revision": "3f87cb9",
+    "uncommitted": false,
+    "sha256": "e9f4705157c603de3b1259b972b85cc21616adc05610adb948cbd2983951c277"
   }
 }
