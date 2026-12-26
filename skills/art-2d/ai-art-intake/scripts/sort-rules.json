@@ -1,0 +1,8 @@
+{
+  "comment": "Example. First match wins. `match` is a case-insensitive regex on the file name, `to` a folder under raw-inputs/sorted, `name` the new name.",
+  "rules": [
+    {"match": "^background-(.+)", "to": "backgrounds", "name": "\\1"},
+    {"match": "^(.+)-character-spritesheet", "to": "sprite-sheets", "name": "\\1"},
+    {"match": "^(.+)-character-(front|back|right-side)", "to": "character-views/\\1", "name": "\\2"}
+  ]
+}
