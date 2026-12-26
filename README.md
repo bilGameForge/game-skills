@@ -50,3 +50,11 @@ python3 scripts/install.py --project ../my-game --harness codex --category desig
 ```
 
 Remove the dry-run flag to install the selected categories. To refresh just these three skills after factory changes, run `python3 scripts/import-game-factory.py --only plan-game-design factory-console target-matrix`, then regenerate the catalog.
+
+<!-- game-factory-handbook:start -->
+## Workspace discovery
+
+From the directory containing both checkouts, use the [handbook bootstrap](https://github.com/bilGameForge/game-factory-handbook/tree/docs/game-bootstrap/bootstrap) to check this checkout before installing skills.
+
+`node game-factory-handbook/scripts/bootstrap.mjs status --repo game-skills`
+<!-- game-factory-handbook:end -->

@@ -17,3 +17,11 @@ install command changes, update its page in the [Game Factory Handbook](https://
 - Never commit home-directory paths, host names or secrets.
 
 For the console workflow use plan-game-design, factory-console and target-matrix. Keep private inventory and machine-specific launch settings outside skills. Use the importer’s --only option for a scoped factory refresh.
+
+<!-- game-factory-handbook:start -->
+## Workspace discovery
+
+From the directory containing both checkouts, use the [handbook bootstrap](https://github.com/bilGameForge/game-factory-handbook/tree/docs/game-bootstrap/bootstrap) to check this checkout before installing skills.
+
+`node game-factory-handbook/scripts/bootstrap.mjs status --repo game-skills`
+<!-- game-factory-handbook:end -->
