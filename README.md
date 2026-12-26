@@ -54,7 +54,7 @@ Remove the dry-run flag to install the selected categories. To refresh just thes
 <!-- game-factory-handbook:start -->
 ## Workspace discovery
 
-From the directory containing both checkouts, use the [handbook bootstrap](https://github.com/bilGameForge/game-factory-handbook/tree/docs/game-bootstrap/bootstrap) to check this checkout before installing skills.
+From the directory containing both checkouts, use the [handbook bootstrap](https://github.com/bilGameForge/game-factory-handbook/tree/main/bootstrap) to check this checkout before installing skills.
 
 `node game-factory-handbook/scripts/bootstrap.mjs status --repo game-skills`
 <!-- game-factory-handbook:end -->
