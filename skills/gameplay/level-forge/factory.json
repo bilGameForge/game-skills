@@ -1,0 +1,38 @@
+{
+  "triggers": [
+    "level forge",
+    "remix level",
+    "new level from parts",
+    "level checker",
+    "playable level",
+    "seeded levels",
+    "llm level design",
+    "level adapter"
+  ],
+  "needs": [
+    "Node 22+",
+    "a level forge adapter in the game"
+  ],
+  "outputs": [
+    "tools/level-forge.adapter.mjs",
+    "levels/drafts/*.json",
+    "levels/*.json"
+  ],
+  "model": "sonnet",
+  "cost": "medium",
+  "capabilities": [
+    "levelforge.check",
+    "levelforge.kit",
+    "levelforge.finish",
+    "levelforge.seed",
+    "levelforge.new",
+    "levelforge.approve"
+  ],
+  "source": {
+    "repo": "game-factory",
+    "path": "skills/level-forge.md",
+    "revision": "8c49fa3",
+    "uncommitted": false,
+    "sha256": "47bf0a1339d94c41492f19196c41328825b9f6837da4668d97e287a836cb50d8"
+  }
+}

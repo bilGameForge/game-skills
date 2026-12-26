@@ -8,7 +8,7 @@ One repo for every game skill, usable from Claude Code, Codex, Antigravity (`agy
 
 | Place | What is there | Use here |
 |---|---|---|
-| `game-factory/skills/*.md` | 53 skills with routing data, plus generated Claude copies | imported |
+| `game-factory/skills/*.md` | 54 skills with routing data, plus generated Claude copies | imported |
 | Other `game-tools` repos | `AGENTS.md` rules, tools, personas, learnings. No `SKILL.md` files | source for proposals |
 | `tripo3d`, `c64/xmas-demo2`, `fable/retro-music-player`, `retro` | agent notes or docs, no skills | two genre proposals |
 | `.game-tools-recovery-20261225` | older copies | ignored |
