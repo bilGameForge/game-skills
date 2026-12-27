@@ -52,7 +52,7 @@
   "category": "audio",
   "name": "godot-adaptive-music",
   "priority": "P1",
-  "what": "Looping, stem-checked music wired into Godot 4",
+  "what": "Looping, stem-checked music wired into Godot 4 (lyria-4 v1beta Interactions API, macOS Homebrew FFmpeg auto-discovery)",
   "source": "ai-audio-pipeline"
  },
  {
