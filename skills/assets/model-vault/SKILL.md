@@ -17,3 +17,9 @@ Read the Game Factory Handbook first. Use sibling game-factory and game-universe
 ## Gotchas
 - Indexing leaves originals in place. Archive before moving exports. Keep the database, credentials and private graphs outside Git.
 - Report expired or unavailable tasks. Never trigger a new paid generation without authorization.
+
+## Studio exports and safeguards
+
+Run `bgf vault studio` to register the private inboxes. Keep ZIP bundles intact. After export, run `bgf vault index`, `bgf vault archive` and `bgf vault verify`. Check managed coverage and last sync with `bgf vault inventory`. Distinguish API history from Studio holdings.
+
+Before paid Meshy or Tripo work, check the local vault and confirm spending authority. Configured Factory Meshy and Pipeline Tripo submissions pause on possible reuse or unavailable checks. Inspect digest prefixes with `bgf vault search PREFIX`. Recover existing jobs or reuse compatible licensed assets first. Use `BGF_VAULT_REVIEWED=1` only for a reviewed, authorized submission. Never persist it or retry automatically.
