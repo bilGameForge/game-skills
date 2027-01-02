@@ -14,6 +14,7 @@ ordered alpha dithering. In --hd mode, source resolution and lossless colours ar
 pivots and per-sheet <stem>_manifest.json files for Godot 4.x HD-2D pipelines.
 """
 import argparse, json, math, sys
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -49,6 +50,9 @@ def key_background_floodfill(im, bg_rgb=None, tolerance=28):
     rgb = rgba[:, :, :3].astype(np.int32)
     alpha = rgba[:, :, 3]
     if bg_rgb is None:
+        corner_alpha = np.array([alpha[0, 0], alpha[0, -1], alpha[-1, 0], alpha[-1, -1]], dtype=np.int16)
+        if float(np.median(corner_alpha)) <= 10:
+            return rgba
         bg_rgb = detect_bg_color(rgb)
     target = np.array(bg_rgb, dtype=np.int32)
     dist = np.sqrt(np.sum((rgb - target) ** 2, axis=2))
@@ -60,7 +64,7 @@ def key_background_floodfill(im, bg_rgb=None, tolerance=28):
     border_labels = border_labels[border_labels > 0]
     if border_labels.size:
         is_bg = np.isin(labeled, border_labels)
-        rgba[:, :, 3] = np.where(is_bg, 0, alpha)
+        rgba[is_bg] = 0
     return rgba
 
 
@@ -232,8 +236,8 @@ def pack(cid, rows, fps, meta, out_dir=OUT):
     }
 
 
-def slice_hd_boxes(rgba, min_area=1200, bridge_radius=4):
-    """Find trimmed 8-connected sprite boxes at source resolution, sorted in reading order."""
+def slice_hd_components(rgba, min_area=1200, bridge_radius=4):
+    """Find trimmed 8-connected sprite components at source resolution, sorted in reading order."""
     alpha_mask = rgba[:, :, 3] > 0
     if bridge_radius > 0:
         k = 2 * bridge_radius + 1
@@ -241,41 +245,94 @@ def slice_hd_boxes(rgba, min_area=1200, bridge_radius=4):
     else:
         bridged = alpha_mask
     labeled, _ = nd.label(bridged, structure=np.ones((3, 3), dtype=bool))
-    boxes = []
+    items = []
     for idx, sl in enumerate(nd.find_objects(labeled), start=1):
         if sl is None:
             continue
         y0, y1 = sl[0].start, sl[0].stop
         x0, x1 = sl[1].start, sl[1].stop
         comp = labeled[y0:y1, x0:x1] == idx
-        bw, bh = x1 - x0, y1 - y0
-        if bw * bh < min_area or int(comp.sum()) < max(16, min_area // 8):
-            continue
         sub = alpha_mask[y0:y1, x0:x1] & comp
         ys, xs = np.nonzero(sub)
         if ys.size == 0:
             continue
-        boxes.append((x0 + int(xs.min()), y0 + int(ys.min()), x0 + int(xs.max()) + 1, y0 + int(ys.max()) + 1))
-    if not boxes:
+        ty0, ty1 = int(ys.min()), int(ys.max()) + 1
+        tx0, tx1 = int(xs.min()), int(xs.max()) + 1
+        tw, th = tx1 - tx0, ty1 - ty0
+        if tw * th < min_area or int(ys.size) < max(16, min_area // 8):
+            continue
+        box = (x0 + tx0, y0 + ty0, x0 + tx1, y0 + ty1)
+        items.append((box, sub[ty0:ty1, tx0:tx1].copy()))
+    if not items:
         return []
-    row_band = max(48, int(np.median([y1 - y0 for _, y0, _, y1 in boxes]) * 0.6))
-    boxes.sort(key=lambda b: (b[1] // row_band, b[0]))
-    return boxes
+    row_band = max(48, int(np.median([b[3] - b[1] for b, _ in items]) * 0.6))
+    items.sort(key=lambda item: (item[0][1], item[0][0]))
+    rows = []
+    for item in items:
+        b = item[0]
+        if not rows:
+            rows.append([item])
+            continue
+        cur_row = rows[-1]
+        row_y0 = cur_row[0][0][1]
+        row_y1 = max(it[0][3] for it in cur_row)
+        if (b[1] - row_y0 <= row_band) or (min(b[3], row_y1) - max(b[1], row_y0) > 0):
+            cur_row.append(item)
+        else:
+            rows.append([item])
+    ordered = []
+    for row in rows:
+        row.sort(key=lambda item: item[0][0])
+        ordered.extend(row)
+    return ordered
 
 
-def export_hd_sheet(cid, entry, src_dir, out_dir, bg_color=None, tolerance=28, bridge_radius=4, min_area=1200):
+def slice_hd_boxes(rgba, min_area=1200, bridge_radius=4):
+    """Find trimmed 8-connected sprite boxes at source resolution, sorted in reading order."""
+    return [box for box, _ in slice_hd_components(rgba, min_area=min_area, bridge_radius=bridge_radius)]
+
+
+def plan_hd_stems(entries):
+    """Map each entry ID to a case-insensitively unique output stem for --hd sheets."""
+    raw_stems = {}
+    counts = Counter()
+    for eid, entry in entries.items():
+        if isinstance(entry, dict) and isinstance(entry.get("src"), str):
+            stem = Path(entry["src"]).stem
+            raw_stems[eid] = stem
+            counts[stem.lower()] += 1
+    stems, seen = {}, set()
+    for eid, stem in raw_stems.items():
+        if counts[stem.lower()] == 1 and stem.lower() not in seen:
+            cand = stem
+        else:
+            safe_id = "".join(ch if (ch.isalnum() or ch in "-_") else "_" for ch in str(eid)).strip("_") or "sheet"
+            cand = f"{stem}_{safe_id}" if safe_id.lower() != stem.lower() else stem
+            if cand.lower() in seen:
+                n = 2
+                while f"{cand}_{n}".lower() in seen:
+                    n += 1
+                cand = f"{cand}_{n}"
+        seen.add(cand.lower())
+        stems[eid] = cand
+    return stems
+
+
+def export_hd_sheet(cid, entry, src_dir, out_dir, bg_color=None, tolerance=28, bridge_radius=4, min_area=1200, output_stem=None):
     """Preserve source resolution and lossless RGBA, writing bottom-center-pivoted slices + <stem>_manifest.json."""
     src_path = src_dir / entry["src"]
     effective_bg = bg_color if bg_color is not None else entry.get("bg_color")
     rgba = load_rgba(src_path, bg_color=effective_bg, tolerance=tolerance)
-    boxes = slice_hd_boxes(rgba, min_area=min_area, bridge_radius=bridge_radius)
-    if not boxes:
+    components = slice_hd_components(rgba, min_area=min_area, bridge_radius=bridge_radius)
+    if not components:
         raise SpriteBuildError(f"{src_path.name}: found 0 sprites in --hd mode (min_area={min_area})")
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = src_path.stem
+    stem = output_stem or src_path.stem
     sprites = []
-    for idx, (x0, y0, x1, y1) in enumerate(boxes):
-        crop = Image.fromarray(rgba[y0:y1, x0:x1], mode="RGBA")
+    for idx, ((x0, y0, x1, y1), comp_mask) in enumerate(components):
+        crop_arr = rgba[y0:y1, x0:x1].copy()
+        crop_arr[~comp_mask] = 0
+        crop = Image.fromarray(crop_arr, mode="RGBA")
         out_name = f"{stem}_{idx:02d}.png"
         crop.save(out_dir / out_name, format="PNG")
         w, h = x1 - x0, y1 - y0
@@ -322,11 +379,12 @@ def character(cid, c, src_dir=SRC, out_dir=OUT, opts=None):
                 tolerance=opts.get("tolerance", 28),
                 bridge_radius=opts.get("bridge_radius", 4),
                 min_area=opts.get("min_area", 1200),
+                output_stem=(opts.get("hd_stems") or {}).get(cid),
             )
             return cid, meta, None
         counts = [r[1] for r in c["rows"]]
         effective_bg = opts.get("bg_color") if opts.get("bg_color") is not None else c.get("bg_color")
-        dilate = c.get("dilate", opts.get("bridge_radius", 0))
+        dilate = c.get("dilate", 0)
         figs = cut(src_dir / c["src"], sum(counts), dilate, bg_color=effective_bg, tolerance=opts.get("tolerance", 28))
         if "grid" in c:
             rows = [[f] for r in order_rows(figs, [c["grid"][1]] * c["grid"][0]) for f in r]
@@ -376,11 +434,12 @@ def props(pid, p, src_dir=SRC, out_dir=OUT, opts=None):
                 tolerance=opts.get("tolerance", 28),
                 bridge_radius=opts.get("bridge_radius", 4),
                 min_area=opts.get("min_area", 1200),
+                output_stem=(opts.get("hd_stems") or {}).get(pid),
             )
             return pid, {pid: meta}, None
         n = p.get("count") or p["grid"][0] * p["grid"][1]
         effective_bg = opts.get("bg_color") if opts.get("bg_color") is not None else p.get("bg_color")
-        dilate = p.get("dilate", opts.get("bridge_radius", 0))
+        dilate = p.get("dilate", 0)
         figs = cut(src_dir / p["src"], n, dilate, bg_color=effective_bg, tolerance=opts.get("tolerance", 28))
         figs = (
             [f for r in order_rows(figs, [p["grid"][1]] * p["grid"][0]) for f in r]
@@ -422,8 +481,16 @@ def main(argv=None):
 
     try:
         cfg = json.loads(config_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        sys.exit(f"ERROR: failed to read sprite config {config_path.name}: {exc}")
+        if (
+            not isinstance(cfg, dict)
+            or ("characters" not in cfg and "props" not in cfg)
+            or not isinstance(cfg.get("characters", {}), dict)
+            or not isinstance(cfg.get("props", {}), dict)
+        ):
+            raise ValueError("expected JSON object with dict 'characters'/'props' keys")
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        print(f"ERROR: failed to read sprite config {config_path.name}: {exc}", file=sys.stderr)
+        sys.exit(1)
 
     opts = {
         "hd": args.hd,
@@ -433,18 +500,36 @@ def main(argv=None):
         "min_area": args.min_area,
     }
     man = out_dir / "sprites.json"
-    data = json.loads(man.read_text(encoding="utf-8")) if man.exists() else {"characters": {}, "props": {}}
+    if man.exists():
+        try:
+            data = json.loads(man.read_text(encoding="utf-8"))
+            if (
+                not isinstance(data, dict)
+                or not isinstance(data.get("characters"), dict)
+                or not isinstance(data.get("props"), dict)
+            ):
+                raise ValueError("expected JSON object with dict 'characters' and 'props' keys")
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            print(f"ERROR: failed to read sprite manifest {man.name}: {exc}", file=sys.stderr)
+            sys.exit(1)
+    else:
+        data = {"characters": {}, "props": {}}
 
-    char_items = [(k, v) for k, v in cfg.get("characters", {}).items() if not only or k in only]
-    prop_items = [(k, v) for k, v in cfg.get("props", {}).items() if not only or k in only]
+    chars_cfg = cfg.get("characters", {})
+    props_cfg = cfg.get("props", {})
+    char_opts = {**opts, "hd_stems": plan_hd_stems(chars_cfg)}
+    prop_opts = {**opts, "hd_stems": plan_hd_stems(props_cfg)}
+
+    char_items = [(k, v) for k, v in chars_cfg.items() if not only or k in only]
+    prop_items = [(k, v) for k, v in props_cfg.items() if not only or k in only]
 
     if args.workers <= 1:
-        c_results = [character(k, v, src_dir, out_dir, opts) for k, v in char_items]
-        p_results = [props(k, v, src_dir, out_dir, opts) for k, v in prop_items]
+        c_results = [character(k, v, src_dir, out_dir, char_opts) for k, v in char_items]
+        p_results = [props(k, v, src_dir, out_dir, prop_opts) for k, v in prop_items]
     else:
         with ProcessPoolExecutor(args.workers) as ex:
-            cs = [ex.submit(character, k, v, src_dir, out_dir, opts) for k, v in char_items]
-            ps = [ex.submit(props, k, v, src_dir, out_dir, opts) for k, v in prop_items]
+            cs = [ex.submit(character, k, v, src_dir, out_dir, char_opts) for k, v in char_items]
+            ps = [ex.submit(props, k, v, src_dir, out_dir, prop_opts) for k, v in prop_items]
             c_results = [f.result() for f in cs]
             p_results = [f.result() for f in ps]
 

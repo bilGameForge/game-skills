@@ -112,20 +112,30 @@ def load_existing_index(index_path, root=ROOT):
 
 
 def plan_moves(rules, inbox_dir=INBOX, sorted_dir=SORTED):
+    compiled_rules = []
+    for r in rules:
+        if not isinstance(r, dict):
+            raise TypeError("each rule must be a JSON object")
+        match_pat = r["match"]
+        to_tpl = r["to"]
+        name_tpl = r["name"]
+        if not all(isinstance(v, str) for v in (match_pat, to_tpl, name_tpl)):
+            raise TypeError("rule fields 'match', 'to', and 'name' must be strings")
+        compiled_rules.append((re.compile(match_pat, re.I), to_tpl, name_tpl))
     moves, unmatched = [], []
     if not inbox_dir.exists():
         return moves, unmatched
     sorted_resolved = sorted_dir.resolve()
     for f in sorted((p for p in inbox_dir.glob("*") if p.is_file() and p.suffix.lower() in EXT), key=lambda p: (p.stem, p.suffix.lower())):
-        for r in rules:
-            m = re.search(r["match"], f.stem, re.I)
+        for pat, to_tpl, name_tpl in compiled_rules:
+            m = pat.search(f.stem)
             if m:
                 ext = ".jpg" if f.suffix.lower() == ".jpeg" else f.suffix.lower()
-                target = sorted_dir / m.expand(r["to"]) / (m.expand(r["name"]) + ext)
+                target = sorted_dir / m.expand(to_tpl) / (m.expand(name_tpl) + ext)
                 if not target.resolve().is_relative_to(sorted_resolved):
                     raise ValueError(
                         f"REFUSED, path traversal outside sorted directory for {f.name}: "
-                        f"to={r['to']!r}, name={r['name']!r}"
+                        f"to={to_tpl!r}, name={name_tpl!r}"
                     )
                 moves.append((f, target))
                 break
@@ -166,12 +176,19 @@ def main(argv=None):
 
     try:
         old = load_existing_index(index_path, root)
+    except ValueError as exc:
+        sys.exit(str(exc))
+
+    try:
         rules_data = json.loads(rules_path.read_text(encoding="utf-8"))
         if not isinstance(rules_data, dict) or not isinstance(rules_data.get("rules"), list):
-            raise ValueError(f"REFUSED, malformed rules JSON ({display_path(rules_path, root)}): expected 'rules' list")
+            raise ValueError("expected a JSON object containing a 'rules' list")
         moves, unmatched = plan_moves(rules_data["rules"], inbox, sorted_dir)
-    except (OSError, json.JSONDecodeError, ValueError) as exc:
-        sys.exit(str(exc))
+    except (OSError, json.JSONDecodeError, re.error, TypeError, KeyError, ValueError) as exc:
+        msg = str(exc)
+        if msg.startswith("REFUSED,"):
+            sys.exit(msg)
+        sys.exit(f"REFUSED, malformed rules JSON ({display_path(rules_path, root)}): {msg}")
 
     seen_sha, _, duplicates = deduplicate_sorted(sorted_dir, root)
     planned, seen_planned = [], dict(seen_sha)

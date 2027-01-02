@@ -57,15 +57,28 @@ def verify_seamless_horizontal(img, tolerance=28.0):
 
 
 def plan_outputs(srcs, src_dir):
-    """Map each source file to a collision-free relative output path under out_dir."""
+    """Map each source file to a case-insensitively collision-free relative output path under out_dir."""
     base_rels = [s.relative_to(src_dir).with_suffix(".png") for s in srcs]
-    counts = Counter(base_rels)
+    counts = Counter(rel.as_posix().lower() for rel in base_rels)
+    seen = set()
     planned = []
     for src, rel in zip(srcs, base_rels):
-        if counts[rel] > 1:
+        key = rel.as_posix().lower()
+        cand = rel
+        if counts[key] > 1 or key in seen:
             ext_tag = src.suffix.lstrip(".").lower()
-            rel = rel.with_name(f"{rel.stem}_{ext_tag}.png")
-        planned.append((src, rel))
+            cand = rel.with_name(f"{rel.stem}_{ext_tag}.png")
+        if cand.as_posix().lower() in seen:
+            n = 2
+            base_stem = cand.stem
+            while True:
+                alt = cand.with_name(f"{base_stem}_{n}.png")
+                if alt.as_posix().lower() not in seen:
+                    cand = alt
+                    break
+                n += 1
+        seen.add(cand.as_posix().lower())
+        planned.append((src, cand))
     return planned
 
 
@@ -134,6 +147,13 @@ def main(argv=None):
     ap.add_argument("--seam-tolerance", type=float, default=28.0, help="base horizontal seam MAE tolerance for --check-seamless-x")
     ap.add_argument("--workers", type=int, default=4, help="parallel worker processes")
     a = ap.parse_args(argv)
+
+    if a.width is not None and a.width <= 0:
+        ap.error("--width must be > 0")
+    if a.height is not None and a.height <= 0:
+        ap.error("--height must be > 0")
+    if a.check_seamless_x and a.width is not None and a.width < 2:
+        ap.error("--width must be >= 2 when --check-seamless-x is enabled")
 
     root = a.root.resolve()
     src_dir = root / "raw-inputs/sorted/backgrounds"

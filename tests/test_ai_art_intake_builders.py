@@ -194,15 +194,15 @@ class BuildSpritesTest(unittest.TestCase):
             self.assertEqual(s0["region"]["h"], 107)
             self.assertEqual(s0["pivot"], {"x": 45.5, "y": 107})
 
-            # Verify interior cream pixels survived flood-fill, exterior background is transparent, and >48 colors kept
+            # Verify interior cream pixels survived flood-fill, exterior background is zeroed (RGBA=0), and >48 colors kept
             verify = _run_python(
                 """
 import sys
 import numpy as np
 from PIL import Image
 im = np.array(Image.open(sys.argv[1]).convert("RGBA"))
-# Top-left corner outside spark must be transparent (exterior cream keyed out)
-assert im[0, 0, 3] == 0, f"expected exterior transparent, got alpha={im[0,0,3]}"
+# Top-left corner outside spark must have all 4 channels zeroed (no RGB fringe halo)
+assert tuple(int(v) for v in im[0, 0]) == (0, 0, 0, 0), f"expected exterior RGBA=(0,0,0,0), got {tuple(int(v) for v in im[0,0])}"
 # Interior cream patch (offset in crop: y=42-14+10=38, x=34+10=44) must stay opaque cream
 px = tuple(int(v) for v in im[38, 44])
 assert px == (229, 222, 201, 255), f"interior cream lost: {px}"
@@ -284,6 +284,334 @@ assert "St Patrick" not in (build_sprites.puppet.__doc__ or "")
                 with_scipy=True,
             )
             self.assertEqual(puppet_check.returncode, 0, puppet_check.stdout + puppet_check.stderr)
+
+    def test_transparent_auto_bg_preserves_dark_outlines(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            mk = _run_python(
+                """
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+sheets = Path(sys.argv[1]) / "raw-inputs/sorted/sprite-sheets"
+sheets.mkdir(parents=True, exist_ok=True)
+im = Image.new("RGBA", (220, 100), (0, 0, 0, 0))
+draw = ImageDraw.Draw(im)
+for ox in (20, 120):
+    # Pure black outline touching transparent (0,0,0,0) exterior
+    draw.rectangle((ox, 15, ox + 60, 85), fill=(180, 70, 50, 255), outline=(0, 0, 0, 255), width=5)
+im.save(sheets / "dark_outline.png")
+""",
+                str(repo),
+            )
+            self.assertEqual(mk.returncode, 0, mk.stdout + mk.stderr)
+
+            cfg_path = repo / "tools/assets/sprites.json"
+            cfg_path.parent.mkdir(parents=True, exist_ok=True)
+            cfg_path.write_text(
+                json.dumps(
+                    {
+                        "characters": {
+                            "knight": {
+                                "name": "Knight",
+                                "src": "sprite-sheets/dark_outline.png",
+                                "height": 48,
+                                "rows": [["idle", 2, 6]],
+                            }
+                        },
+                        "props": {},
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            hd_out = repo / "out-hd"
+            res = _run_script(
+                SPRITES_SCRIPT,
+                "--root", str(repo),
+                "--config", str(cfg_path),
+                "--out", str(hd_out),
+                "--hd",
+                "--bg-color", "auto",
+                "--min-area", "500",
+                "--workers", "1",
+                with_scipy=True,
+            )
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+            check = _run_python(
+                """
+import sys, numpy as np
+from PIL import Image
+im = np.array(Image.open(sys.argv[1]).convert("RGBA"))
+assert im.shape[:2] == (71, 61), f"outline eroded, shape={im.shape}"
+assert tuple(int(v) for v in im[0, 0]) == (0, 0, 0, 255), f"black outline lost: {tuple(int(v) for v in im[0,0])}"
+""",
+                str(hd_out / "dark_outline_00.png"),
+            )
+            self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+
+    def test_hd_row_clustering_min_area_masking_and_stem_disambiguation(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            mk = _run_python(
+                """
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+sheets = Path(sys.argv[1]) / "raw-inputs/sorted/sprite-sheets"
+(sheets / "act1").mkdir(parents=True, exist_ok=True)
+(sheets / "act2").mkdir(parents=True, exist_ok=True)
+
+# 1. Row-boundary sheet: row 1 straddles y0=46 and y0=52 (would split under y0 // 48)
+#    plus a tiny 5x5 speck whose dilated bbox with bridge_radius=12 would exceed min_area=400.
+row_im = Image.new("RGBA", (300, 230), (0, 0, 0, 0))
+d1 = ImageDraw.Draw(row_im)
+d1.rectangle((140, 46, 199, 105), fill=(200, 40, 40, 255))   # row 1 right (y0=46, x0=140)
+d1.rectangle((20, 52, 79, 111), fill=(40, 200, 40, 255))     # row 1 left  (y0=52, x0=20)
+d1.rectangle((140, 140, 199, 199), fill=(40, 40, 200, 255))  # row 2 right (y0=140, x0=140)
+d1.rectangle((20, 145, 79, 204), fill=(200, 200, 40, 255))   # row 2 left  (y0=145, x0=20)
+d1.rectangle((260, 10, 264, 14), fill=(255, 255, 255, 255))  # 5x5 speck (trimmed area=25 < 400)
+row_im.save(sheets / "rows_test.png")
+
+# 2. Overlapping bounding boxes of two L-shaped sprites (distinct connected components)
+ov = Image.new("RGBA", (140, 140), (0, 0, 0, 0))
+d2 = ImageDraw.Draw(ov)
+# Component A (red): top-left L
+d2.rectangle((10, 10, 80, 30), fill=(220, 30, 30, 255))
+d2.rectangle((10, 10, 30, 80), fill=(220, 30, 30, 255))
+# Component B (blue): bottom-right L nestled inside A's bbox without touching A
+d2.rectangle((45, 45, 115, 65), fill=(30, 30, 220, 255))
+d2.rectangle((95, 45, 115, 115), fill=(30, 30, 220, 255))
+ov.save(sheets / "overlap_l.png")
+
+# 3. Duplicate stem sheets in different subdirs
+for sub, col in (("act1", (180, 60, 60, 255)), ("act2", (60, 180, 60, 255))):
+    dup = Image.new("RGBA", (100, 100), (0, 0, 0, 0))
+    ImageDraw.Draw(dup).rectangle((10, 10, 89, 89), fill=col)
+    dup.save(sheets / sub / "dup.png")
+""",
+                str(repo),
+            )
+            self.assertEqual(mk.returncode, 0, mk.stdout + mk.stderr)
+
+            cfg_path = repo / "tools/assets/sprites.json"
+            cfg_path.parent.mkdir(parents=True, exist_ok=True)
+            cfg_path.write_text(
+                json.dumps(
+                    {
+                        "characters": {
+                            "rows_char": {"name": "Rows", "src": "sprite-sheets/rows_test.png"},
+                            "overlap_char": {"name": "Overlap", "src": "sprite-sheets/overlap_l.png"},
+                            "dup_a": {"name": "Dup A", "src": "sprite-sheets/act1/dup.png"},
+                            "dup_b": {"name": "Dup B", "src": "sprite-sheets/act2/dup.png"},
+                        },
+                        "props": {},
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            # Row clustering + trimmed min_area (bridge_radius=12 would inflate 5x5 speck past min_area=400 if checked on bridged)
+            out_rows = repo / "out-rows"
+            r1 = _run_script(
+                SPRITES_SCRIPT,
+                "--root", str(repo),
+                "--config", str(cfg_path),
+                "--out", str(out_rows),
+                "--only", "rows_char",
+                "--hd",
+                "--bridge-radius", "12",
+                "--min-area", "400",
+                "--workers", "1",
+                with_scipy=True,
+            )
+            self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+            man = json.loads((out_rows / "rows_test_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(man["sprites"]), 4, "5x5 speck must be filtered out on trimmed area")
+            xs_ys = [(s["region"]["x"], s["region"]["y"]) for s in man["sprites"]]
+            # Row 1: left (x=20,y=52) BEFORE right (x=140,y=46); Row 2: left (x=20,y=145) BEFORE right (x=140,y=140)
+            self.assertEqual(xs_ys, [(20, 52), (140, 46), (20, 145), (140, 140)])
+
+            # Connected-component crop masking (bridge_radius=0)
+            out_ov = repo / "out-ov"
+            r2 = _run_script(
+                SPRITES_SCRIPT,
+                "--root", str(repo),
+                "--config", str(cfg_path),
+                "--out", str(out_ov),
+                "--only", "overlap_char",
+                "--hd",
+                "--bridge-radius", "0",
+                "--min-area", "400",
+                "--workers", "1",
+                with_scipy=True,
+            )
+            self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+            ov_check = _run_python(
+                """
+import sys, numpy as np
+from PIL import Image
+crop_a = np.array(Image.open(sys.argv[1]).convert("RGBA"))
+crop_b = np.array(Image.open(sys.argv[2]).convert("RGBA"))
+# Crop A (red L) must contain zero blue pixels from component B
+opaque_a = crop_a[crop_a[:, :, 3] > 0]
+assert (opaque_a[:, 2] < 100).all(), "foreign blue pixels leaked into red component crop"
+# Crop B (blue L) must contain zero red pixels from component A
+opaque_b = crop_b[crop_b[:, :, 3] > 0]
+assert (opaque_b[:, 0] < 100).all(), "foreign red pixels leaked into blue component crop"
+""",
+                str(out_ov / "overlap_l_00.png"),
+                str(out_ov / "overlap_l_01.png"),
+            )
+            self.assertEqual(ov_check.returncode, 0, ov_check.stdout + ov_check.stderr)
+
+            # Duplicate src_path.stem disambiguation
+            out_dup = repo / "out-dup"
+            r3 = _run_script(
+                SPRITES_SCRIPT,
+                "--root", str(repo),
+                "--config", str(cfg_path),
+                "--out", str(out_dup),
+                "--only", "dup_a,dup_b",
+                "--hd",
+                "--min-area", "400",
+                "--workers", "2",
+                with_scipy=True,
+            )
+            self.assertEqual(r3.returncode, 0, r3.stdout + r3.stderr)
+            sprites_man = json.loads((out_dup / "sprites.json").read_text(encoding="utf-8"))
+            m_a = sprites_man["characters"]["dup_a"]["manifest"]
+            m_b = sprites_man["characters"]["dup_b"]["manifest"]
+            self.assertNotEqual(m_a, m_b)
+            self.assertTrue((out_dup / m_a).is_file())
+            self.assertTrue((out_dup / m_b).is_file())
+            s_a = json.loads((out_dup / m_a).read_text(encoding="utf-8"))["sprites"][0]["file"]
+            s_b = json.loads((out_dup / m_b).read_text(encoding="utf-8"))["sprites"][0]["file"]
+            self.assertNotEqual(s_a, s_b)
+            self.assertTrue((out_dup / s_a).is_file())
+            self.assertTrue((out_dup / s_b).is_file())
+
+    def test_corrupt_sprites_json_config_and_manifest(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            cfg_path = repo / "tools/assets/sprites.json"
+            cfg_path.parent.mkdir(parents=True, exist_ok=True)
+            out_dir = repo / "out"
+
+            for bad_cfg in ("{bad json", "[]", '{"wrong": 123}', '{"characters": [], "props": {}}'):
+                cfg_path.write_text(bad_cfg, encoding="utf-8")
+                res = _run_script(
+                    SPRITES_SCRIPT,
+                    "--root", str(repo),
+                    "--config", str(cfg_path),
+                    "--out", str(out_dir),
+                    "--workers", "1",
+                    with_scipy=True,
+                )
+                self.assertNotEqual(res.returncode, 0, f"expected failure for cfg={bad_cfg}")
+                self.assertIn("ERROR:", res.stderr)
+                self.assertNotIn("Traceback", res.stderr)
+
+            # Valid config, corrupt existing output sprites.json manifest
+            cfg_path.write_text('{"characters": {}, "props": {}}', encoding="utf-8")
+            out_dir.mkdir(parents=True, exist_ok=True)
+            for bad_man in ("{corrupt", "[]", '{"characters": "bad", "props": {}}', '{"characters": {}}'):
+                (out_dir / "sprites.json").write_text(bad_man, encoding="utf-8")
+                res = _run_script(
+                    SPRITES_SCRIPT,
+                    "--root", str(repo),
+                    "--config", str(cfg_path),
+                    "--out", str(out_dir),
+                    "--workers", "1",
+                    with_scipy=True,
+                )
+                self.assertNotEqual(res.returncode, 0, f"expected failure for manifest={bad_man}")
+                self.assertIn("ERROR:", res.stderr)
+                self.assertNotIn("Traceback", res.stderr)
+
+    def test_props_standard_and_hd_build_and_default_dilate(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            mk = _run_python(
+                """
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+props_dir = Path(sys.argv[1]) / "raw-inputs/sorted/props"
+props_dir.mkdir(parents=True, exist_ok=True)
+# Two props separated by 6px (3px in half-res). dilate=0 keeps them separate; bridge_radius=4 would merge them!
+im = Image.new("RGBA", (180, 100), (0, 0, 0, 0))
+draw = ImageDraw.Draw(im)
+draw.rectangle((10, 15, 79, 85), fill=(180, 90, 40, 255))
+draw.rectangle((86, 20, 155, 85), fill=(50, 130, 190, 255))
+im.save(props_dir / "crates.png")
+""",
+                str(repo),
+            )
+            self.assertEqual(mk.returncode, 0, mk.stdout + mk.stderr)
+
+            cfg_path = repo / "tools/assets/sprites.json"
+            cfg_path.parent.mkdir(parents=True, exist_ok=True)
+            cfg_path.write_text(
+                json.dumps(
+                    {
+                        "characters": {},
+                        "props": {
+                            "crates": {
+                                "src": "props/crates.png",
+                                "count": 2,
+                                "names": ["wood", "iron"],
+                                "scale": 0.5,
+                            }
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            # 1. Standard mode props (omitting dilate must default to 0, NOT bridge_radius=4)
+            std_sprites_out = repo / "assets/game/sprites"
+            res_std = _run_script(
+                SPRITES_SCRIPT,
+                "--root", str(repo),
+                "--config", str(cfg_path),
+                "--out", str(std_sprites_out),
+                "--workers", "1",
+                with_scipy=True,
+            )
+            self.assertEqual(res_std.returncode, 0, res_std.stdout + res_std.stderr)
+            props_out = repo / "assets/game/props"
+            self.assertTrue((props_out / "crates-wood.png").is_file())
+            self.assertTrue((props_out / "crates-iron.png").is_file())
+            std_man = json.loads((std_sprites_out / "sprites.json").read_text(encoding="utf-8"))
+            self.assertIn("crates-wood", std_man["props"])
+            self.assertIn("crates-iron", std_man["props"])
+
+            # 2. --hd mode props
+            hd_sprites_out = repo / "hd/sprites"
+            res_hd = _run_script(
+                SPRITES_SCRIPT,
+                "--root", str(repo),
+                "--config", str(cfg_path),
+                "--out", str(hd_sprites_out),
+                "--hd",
+                "--bridge-radius", "0",
+                "--min-area", "500",
+                "--workers", "1",
+                with_scipy=True,
+            )
+            self.assertEqual(res_hd.returncode, 0, res_hd.stdout + res_hd.stderr)
+            hd_props_out = repo / "hd/props"
+            self.assertTrue((hd_props_out / "crates_manifest.json").is_file())
+            self.assertTrue((hd_props_out / "crates_00.png").is_file())
+            self.assertTrue((hd_props_out / "crates_01.png").is_file())
+            hd_man = json.loads((hd_sprites_out / "sprites.json").read_text(encoding="utf-8"))
+            self.assertEqual(hd_man["props"]["crates"]["mode"], "hd")
+            self.assertEqual(hd_man["props"]["crates"]["count"], 2)
 
 
 class BuildBackgroundsTest(unittest.TestCase):
@@ -367,6 +695,59 @@ with Image.open(sys.argv[1]) as im:
             self.assertEqual(failed_entry["file"], "split_seam.png")
             self.assertFalse(failed_entry["seamless"])
             self.assertGreater(failed_entry["seam_mae"], failed_entry["threshold"])
+
+    def test_collision_fallback_and_dimension_validation(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            mk = _run_python(
+                """
+import sys
+from pathlib import Path
+from PIL import Image
+
+bg = Path(sys.argv[1]) / "raw-inputs/sorted/backgrounds/act1"
+bg.mkdir(parents=True, exist_ok=True)
+im = Image.new("RGB", (32, 16), (90, 120, 150))
+im.save(bg / "sky.jpg", format="JPEG")
+im.save(bg / "sky.webp", format="WEBP", lossless=True)
+im.save(bg / "sky_jpg.png", format="PNG")
+im.save(bg / "Sky.jpg", format="JPEG")
+""",
+                str(repo),
+            )
+            self.assertEqual(mk.returncode, 0, mk.stdout + mk.stderr)
+
+            # 1. Collision-safe output planning (case-insensitive + secondary suffix collision)
+            out_dir = repo / "out-col"
+            res = _run_script(
+                BG_SCRIPT,
+                "--root", str(repo),
+                "--out", str(out_dir),
+                "--hd",
+                "--workers", "1",
+            )
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            built = sorted(p.relative_to(out_dir).as_posix() for p in out_dir.rglob("*.png"))
+            self.assertEqual(len(built), 4, f"expected 4 distinct outputs, got {built}")
+            self.assertEqual(len({p.lower() for p in built}), 4, f"case-insensitive collision in {built}")
+
+            # 2. Invalid dimensions must fail cleanly
+            for bad_args in (
+                ("--width", "0"),
+                ("--width", "-8"),
+                ("--height", "0"),
+                ("--height", "-4"),
+                ("--width", "1", "--check-seamless-x"),
+            ):
+                bad = _run_script(
+                    BG_SCRIPT,
+                    "--root", str(repo),
+                    "--out", str(repo / "out-bad-dims"),
+                    *bad_args,
+                    "--workers", "1",
+                )
+                self.assertNotEqual(bad.returncode, 0, f"expected failure for {bad_args}")
+                self.assertNotIn("Traceback", bad.stderr)
 
 
 class IntakeHardeningTest(unittest.TestCase):
@@ -467,6 +848,35 @@ assert [i["prompt"] for i in imgs] == ["first prompt", "second prompt"], imgs
 """
             )
             self.assertEqual(regex_check.returncode, 0, regex_check.stdout + regex_check.stderr)
+
+    def test_malformed_sort_rules_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            inbox = repo / "raw-inputs/to-sort"
+            inbox.mkdir(parents=True, exist_ok=True)
+            rules_path = repo / "tools/assets/sort-rules.json"
+            rules_path.parent.mkdir(parents=True, exist_ok=True)
+
+            mk = _run_python(
+                "import sys; from PIL import Image; Image.new('RGB', (16, 16), (80, 90, 100)).save(sys.argv[1])",
+                str(inbox / "sprite-hero.png"),
+            )
+            self.assertEqual(mk.returncode, 0, mk.stdout + mk.stderr)
+
+            bad_payloads = (
+                "{not valid json",
+                json.dumps({"rules": ["not-a-dict"]}),
+                json.dumps({"rules": [{"match": "^sprite-(.+)"}]}),
+                json.dumps({"rules": [{"match": 123, "to": "sprites", "name": "hero"}]}),
+                json.dumps({"rules": [{"match": "[unclosed", "to": "sprites", "name": "hero"}]}),
+                json.dumps({"rules": [{"match": "^sprite-(.+)", "to": "sprites", "name": "\\9"}]}),
+            )
+            for payload in bad_payloads:
+                rules_path.write_text(payload, encoding="utf-8")
+                res = _run_script(INTAKE_SCRIPT, "--root", str(repo), "--rules", str(rules_path))
+                self.assertNotEqual(res.returncode, 0, f"expected refusal for {payload}")
+                self.assertIn("REFUSED, malformed rules JSON", res.stderr)
+                self.assertNotIn("Traceback", res.stderr)
 
 
 if __name__ == "__main__":
