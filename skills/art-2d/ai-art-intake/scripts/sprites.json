@@ -1,0 +1,5 @@
+{
+  "comment": "Example. rows = [pose, frames in the source, fps], top to bottom. height = standing height in game pixels. dilate joins loose parts, in half-resolution pixels.",
+  "characters": {"hero": {"name": "Hero", "src": "sprite-sheets/hero.png", "height": 76, "dilate": 3, "rows": [["idle", 5, 5], ["walk", 6, 9], ["cast", 6, 11], ["hurt", 5, 6]]}},
+  "props": {"hut": {"src": "props/huts.png", "dilate": 6, "grid": [2, 2], "names": ["a", "b", "c", "d"], "scale": 0.125}}
+}
